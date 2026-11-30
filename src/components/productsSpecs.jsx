@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PRODUCTS from '../data/products'
 
 const TBC = 'To be confirmed'

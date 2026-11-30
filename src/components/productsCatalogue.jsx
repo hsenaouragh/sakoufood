@@ -1,12 +1,15 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PRODUCTS from '../data/products'
+import ImageWithSkeleton from './ui/ImageWithSkeleton'
+import ScrollReveal from './ui/ScrollReveal'
+import { MarineLineAccent } from './ui/OceanWave'
 
 const FAMILIES = ['Tuna', 'Sardines']
 const FLAVORS = ['Sunflower oil', 'Tomato', 'Spicy oil', 'Natural', 'Citrus & fine herbs']
 const FLAVOR_ITEMS = ['All', ...FLAVORS]
 
 const fieldClass =
-  'w-full rounded-lg border border-[#0D3241]/15 bg-white px-4 py-2.5 text-sm text-[#0D3241] placeholder:text-[#0D3241]/50 outline-none transition focus:border-[#1FC7B5] focus:ring-1 focus:ring-[#1FC7B5]'
+  'w-full rounded-xl border border-[#0D3241]/15 bg-white px-4 py-3 text-sm text-[#0D3241] placeholder:text-[#0D3241]/50 outline-none transition focus:border-[#00BFA5] focus:ring-2 focus:ring-[#00BFA5]/20'
 
 /* selectedId       -> id of the product whose specifications are open
    onSelectProduct  -> called with the product when "View specifications" is clicked */
@@ -62,14 +65,14 @@ const ProductCatalogue = ({ products = PRODUCTS, selectedId = null, onSelectProd
         else setHighlight((h) => Math.max(h - 1, 0))
         break
       case 'Home':
+        e.preventDefault()
         if (menuOpen) {
-          e.preventDefault()
           setHighlight(0)
         }
         break
       case 'End':
+        e.preventDefault()
         if (menuOpen) {
-          e.preventDefault()
           setHighlight(last)
         }
         break
@@ -101,212 +104,260 @@ const ProductCatalogue = ({ products = PRODUCTS, selectedId = null, onSelectProd
   }, [highlight, menuOpen])
 
   return (
-    <section id='products' className='bg-white px-5 py-14 sm:px-10 lg:px-20'>
+    <section id='products' className='bg-white px-5 py-14 sm:px-10 lg:px-20 lg:py-20'>
       <div className='mx-auto max-w-6xl'>
-        {/* Heading */}
-        <h2 className='font-cairo-bold text-3xl font-bold text-[#0D3241]'>Find the right product</h2>
-        <p className='mt-2 text-sm text-[#0D3241]/70'>
-          Start with a family, then narrow your requirements.
-        </p>
-
-        {/* Family pills */}
-        <div className='mt-6 flex flex-wrap gap-3' role='tablist' aria-label='Product family'>
-          {['All', ...FAMILIES].map((f) => {
-            const active = family === f
-            return (
-              <button
-                key={f}
-                type='button'
-                role='tab'
-                aria-selected={active}
-                onClick={() => setFamily(f)}
-                className={`rounded-lg border px-5 py-2 text-sm font-semibold transition ${
-                  active
-                    ? 'border-[#0D3241] bg-[#0D3241] text-white'
-                    : 'border-[#0D3241]/15 bg-white text-[#0D3241] hover:border-[#1FC7B5]'
-                }`}
-              >
-                {f === 'All' ? 'All products' : f}
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Search + flavor dropdown */}
-        <div className='mt-5 grid gap-3 sm:grid-cols-[1fr_240px]'>
-          <input
-            type='search'
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder='Search by product name or reference'
-            aria-label='Search products'
-            className={fieldClass}
-          />
-
-          <div ref={menuRef} className='relative'>
-            <button
-              type='button'
-              aria-haspopup='listbox'
-              aria-expanded={menuOpen}
-              aria-label='Filter by flavor'
-              onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
-              onKeyDown={onMenuKeyDown}
-              className={`flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-4 py-2.5 text-left text-sm text-[#0D3241] outline-none transition ${
-                menuOpen
-                  ? 'border-[#1FC7B5] ring-1 ring-[#1FC7B5]'
-                  : 'border-[#0D3241]/15 hover:border-[#1FC7B5]'
-              }`}
-            >
-              <span className='truncate'>
-                <span className='text-[#0D3241]/60'>Flavor: </span>
-                <span className={flavor === 'All' ? '' : 'font-semibold'}>{flavor}</span>
-              </span>
-              <svg
-                viewBox='0 0 20 20'
-                className={`h-4 w-4 shrink-0 text-[#0D3241]/60 transition-transform duration-200 ${
-                  menuOpen ? 'rotate-180' : ''
-                }`}
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                aria-hidden='true'
-              >
-                <path d='M5 8l5 5 5-5' />
-              </svg>
-            </button>
-
-            {menuOpen && (
-              <ul
-                ref={listRef}
-                role='listbox'
-                aria-label='Flavor'
-                className='absolute left-0 right-0 z-20 mt-2 max-h-64 overflow-auto rounded-xl border border-[#0D3241]/10 bg-white p-1.5 shadow-xl'
-              >
-                {FLAVOR_ITEMS.map((item, i) => {
-                  const selected = item === flavor
-                  return (
-                    <li
-                      key={item}
-                      role='option'
-                      aria-selected={selected}
-                      onMouseEnter={() => setHighlight(i)}
-                      onClick={() => chooseFlavor(item)}
-                      className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
-                        i === highlight ? 'bg-[#1FC7B5]/15' : ''
-                      } ${selected ? 'font-semibold text-[#0D3241]' : 'text-[#0D3241]/80'}`}
-                    >
-                      <span>{item === 'All' ? 'All flavors' : item}</span>
-                      {selected && (
-                        <svg
-                          viewBox='0 0 20 20'
-                          className='h-4 w-4 shrink-0 text-[#0E6B67]'
-                          fill='none'
-                          stroke='currentColor'
-                          strokeWidth='2.5'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          aria-hidden='true'
-                        >
-                          <path d='M4 10.5l4 4 8-9' />
-                        </svg>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
+        
+        {/* Header with marine accents */}
+        <ScrollReveal>
+          <div className='inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/30 bg-[#E0F2EF] px-4 py-1.5'>
+            <span className='h-2 w-2 rounded-full bg-[#00BFA5]' />
+            <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]'>
+              Commercial Catalogue
+            </span>
           </div>
-        </div>
 
-        <p className='mt-4 text-xs font-semibold text-[#0D3241]'>
-          Product count: {filtered.length}
-        </p>
+          <h1 className='mt-3 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl lg:text-5xl'>
+            Find the right seafood product
+          </h1>
 
-        {/* Cards */}
-        {filtered.length > 0 ? (
-          <div className='mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
-            {filtered.map((p) => {
-              const selected = p.id === selectedId
-              return (
-                <article
-                  key={p.id}
-                  data-selected={selected}
-                  className={`flex flex-col overflow-hidden rounded-xl border bg-white transition duration-300 motion-reduce:transform-none motion-reduce:transition-none ${
-                    selected
-                      ? '-translate-y-1 border-[#0D3241] shadow-xl ring-2 ring-[#0D3241]'
-                      : 'border-[#0D3241]/10 shadow-sm hover:-translate-y-1 hover:border-[#0D3241]/40 hover:shadow-md'
+          <div className='mt-2'>
+            <MarineLineAccent color='#00BFA5' />
+          </div>
+
+          <p className='mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
+            Filter by fish family, recipe flavor, and packaging format. Select any product to inspect comprehensive export specifications, can sizes, and carton configurations.
+          </p>
+        </ScrollReveal>
+
+        {/* Filters Panel */}
+        <ScrollReveal delay={150}>
+          <div className='mt-8 rounded-2xl border border-[#0D223F]/10 bg-[#F9FBFA] p-5 sm:p-6 shadow-sm'>
+            
+            {/* Family tabs */}
+            <div className='flex flex-wrap items-center gap-2.5' role='tablist' aria-label='Product family'>
+              <span className='mr-2 font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0D223F]/60'>
+                Category:
+              </span>
+              {['All', ...FAMILIES].map((f) => {
+                const active = family === f
+                return (
+                  <button
+                    key={f}
+                    type='button'
+                    role='tab'
+                    aria-selected={active}
+                    onClick={() => setFamily(f)}
+                    className={`rounded-full px-5 py-2 font-cairo-bold text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                      active
+                        ? 'bg-[#0D223F] text-white shadow-md shadow-[#0D223F]/20'
+                        : 'border border-[#0D223F]/15 bg-white text-[#0D223F] hover:border-[#00BFA5] hover:text-[#00BFA5]'
+                    }`}
+                  >
+                    {f === 'All' ? 'All products' : f}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Search + flavor dropdown */}
+            <div className='mt-5 grid gap-3 sm:grid-cols-[1fr_260px]'>
+              <input
+                type='search'
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder='Search by product name, species or format...'
+                aria-label='Search products'
+                className={fieldClass}
+              />
+
+              <div ref={menuRef} className='relative'>
+                <button
+                  type='button'
+                  aria-haspopup='listbox'
+                  aria-expanded={menuOpen}
+                  aria-label='Filter by flavor'
+                  onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
+                  onKeyDown={onMenuKeyDown}
+                  className={`flex w-full items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 text-left text-sm text-[#0D223F] outline-none transition ${
+                    menuOpen
+                      ? 'border-[#00BFA5] ring-2 ring-[#00BFA5]/20'
+                      : 'border-[#0D3241]/15 hover:border-[#00BFA5]'
                   }`}
                 >
-                  {/* Image (gradient fallback if no image) */}
-                  <div className='aspect-[16/9] w-full bg-gradient-to-br from-[#0D3241] to-[#1FC7B5]'>
-                    {p.image && (
-                      <img
+                  <span className='truncate'>
+                    <span className='text-[#0D3241]/60 font-medium'>Flavor: </span>
+                    <span className={flavor === 'All' ? 'font-medium' : 'font-cairo-bold font-bold text-[#0D223F]'}>
+                      {flavor}
+                    </span>
+                  </span>
+                  <svg
+                    viewBox='0 0 20 20'
+                    className={`h-4 w-4 shrink-0 text-[#0D3241]/60 transition-transform duration-200 ${
+                      menuOpen ? 'rotate-180' : ''
+                    }`}
+                    fill='none'
+                    stroke='currentColor'
+                    strokeWidth='2'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    aria-hidden='true'
+                  >
+                    <path d='M5 8l5 5 5-5' />
+                  </svg>
+                </button>
+
+                {menuOpen && (
+                  <ul
+                    ref={listRef}
+                    role='listbox'
+                    aria-label='Flavor'
+                    className='absolute left-0 right-0 z-20 mt-2 max-h-64 overflow-auto rounded-xl border border-[#0D3241]/10 bg-white p-1.5 shadow-xl'
+                  >
+                    {FLAVOR_ITEMS.map((item, i) => {
+                      const selected = item === flavor
+                      return (
+                        <li
+                          key={item}
+                          role='option'
+                          aria-selected={selected}
+                          onMouseEnter={() => setHighlight(i)}
+                          onClick={() => chooseFlavor(item)}
+                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
+                            i === highlight ? 'bg-[#00BFA5]/15' : ''
+                          } ${selected ? 'font-cairo-bold font-bold text-[#0D223F]' : 'text-[#0D223F]/80'}`}
+                        >
+                          <span>{item === 'All' ? 'All flavors' : item}</span>
+                          {selected && (
+                            <svg
+                              viewBox='0 0 20 20'
+                              className='h-4 w-4 shrink-0 text-[#00BFA5]'
+                              fill='none'
+                              stroke='currentColor'
+                              strokeWidth='2.5'
+                              strokeLinecap='round'
+                              strokeLinejoin='round'
+                              aria-hidden='true'
+                            >
+                              <path d='M4 10.5l4 4 8-9' />
+                            </svg>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+              </div>
+            </div>
+
+            {/* Status bar */}
+            <div className='mt-4 flex items-center justify-between text-xs text-[#0D223F]/60 border-t border-[#0D223F]/5 pt-3'>
+              <span className='font-semibold'>
+                Displaying {filtered.length} of {products.length} product lines
+              </span>
+              {(family !== 'All' || flavor !== 'All' || query) && (
+                <button
+                  type='button'
+                  onClick={resetFilters}
+                  className='font-bold text-[#00BFA5] hover:underline'
+                >
+                  Clear all filters
+                </button>
+              )}
+            </div>
+
+          </div>
+        </ScrollReveal>
+
+        {/* Product Cards Grid */}
+        {filtered.length > 0 ? (
+          <div className='mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+            {filtered.map((p, idx) => {
+              const selected = p.id === selectedId
+              return (
+                <ScrollReveal key={p.id} delay={idx * 80} yOffset={20}>
+                  <article
+                    data-selected={selected}
+                    className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+                      selected
+                        ? '-translate-y-1.5 border-[#0D223F] shadow-2xl ring-2 ring-[#00BFA5]'
+                        : 'border-[#0D223F]/10 shadow-sm hover:-translate-y-1 hover:border-[#00BFA5]/60 hover:shadow-xl'
+                    }`}
+                  >
+                    {/* Image with Skeleton Loader */}
+                    <div className='relative overflow-hidden aspect-[16/10] w-full bg-[#E0F2EF]'>
+                      <ImageWithSkeleton
                         src={p.image}
                         alt={p.name}
-                        loading='lazy'
-                        className='h-full w-full object-cover'
-                        onError={(e) => (e.currentTarget.style.display = 'none')}
+                        aspectRatio='aspect-[16/10]'
+                        imgClassName='transition-transform duration-700 ease-out group-hover:scale-105'
                       />
-                    )}
-                  </div>
+                      <div className='absolute top-3 left-3 z-10'>
+                        <span className='rounded-full bg-[#0D223F]/85 px-3 py-1 font-cairo-bold text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm shadow-sm'>
+                          {p.family}
+                        </span>
+                      </div>
+                      <div className='absolute bottom-3 right-3 z-10'>
+                        <span className='rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D223F] backdrop-blur-sm shadow-sm'>
+                          {p.flavor}
+                        </span>
+                      </div>
+                    </div>
 
-                  <div className='flex flex-1 flex-col gap-3 p-4'>
-                    <p className='text-[10px] text-[#0D3241]/60'>
-                      Range illustration • not product photography
-                    </p>
-                    <p className='text-[10px] font-bold uppercase tracking-wide text-teal-700'>
-                      {p.family}
-                    </p>
-                    <h3 className='font-cairo-bold text-xl font-bold text-[#0D3241]'>{p.name}</h3>
+                    {/* Card Content */}
+                    <div className='flex flex-1 flex-col justify-between p-5 sm:p-6'>
+                      <div>
+                        <h3 className='font-cairo-bold text-lg font-bold text-[#0D223F] group-hover:text-[#00BFA5] transition-colors'>
+                          {p.name}
+                        </h3>
 
-                    <dl className='divide-y divide-[#0D3241]/10 text-sm'>
-                      {[
-                        ['Family', p.family],
-                        ['Flavor', p.flavor],
-                        ['Pack size', p.packSize],
-                      ].map(([label, value]) => (
-                        <div key={label} className='flex justify-between py-2'>
-                          <dt className='text-[#0D3241]/70'>{label}</dt>
-                          <dd className='font-bold text-[#0D3241]'>{value}</dd>
-                        </div>
-                      ))}
-                    </dl>
+                        <p className='mt-2 text-xs font-medium leading-relaxed text-[#445869] line-clamp-2'>
+                          {p.description}
+                        </p>
 
-                    <button
-                      type='button'
-                      aria-pressed={selected}
-                      onClick={() => onSelectProduct?.(p)}
-                      className={`mt-auto rounded-lg border py-2.5 text-sm font-semibold transition ${
-                        selected
-                          ? 'border-[#0D3241] bg-[#0D3241] text-white'
-                          : 'border-[#0E6B67] text-[#0E6B67] hover:border-[#0D3241] hover:bg-[#0D3241] hover:text-white'
-                      }`}
-                    >
-                      {selected ? 'Viewing specifications' : 'View specifications'}
-                    </button>
-                  </div>
-                </article>
+                        <dl className='mt-4 divide-y divide-[#0D223F]/5 rounded-xl bg-[#F9FBFA] p-3 text-xs'>
+                          <div className='flex justify-between py-1.5'>
+                            <dt className='text-[#445869]'>Pack Format</dt>
+                            <dd className='font-semibold text-[#0D223F]'>{p.packSize}</dd>
+                          </div>
+                          <div className='flex justify-between py-1.5'>
+                            <dt className='text-[#445869]'>Packaging</dt>
+                            <dd className='font-semibold text-[#0D223F]'>{p.packaging?.type || 'Metal can'}</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <button
+                        type='button'
+                        aria-pressed={selected}
+                        onClick={() => onSelectProduct?.(p)}
+                        className={`mt-5 w-full rounded-xl py-3 font-cairo-bold text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                          selected
+                            ? 'bg-[#0D223F] text-white shadow-md'
+                            : 'border border-[#0D223F] text-[#0D223F] hover:bg-[#0D223F] hover:text-white'
+                        }`}
+                      >
+                        {selected ? 'Specifications Selected' : 'View Specifications'}
+                      </button>
+                    </div>
+                  </article>
+                </ScrollReveal>
               )
             })}
           </div>
         ) : (
-          <div className='mt-6 rounded-xl border border-dashed border-[#0D3241]/20 p-10 text-center'>
-            <p className='text-sm text-[#0D3241]/70'>No products match these filters.</p>
+          <div className='mt-8 rounded-2xl border border-dashed border-[#0D223F]/20 p-12 text-center bg-[#F9FBFA]'>
+            <p className='font-cairo-bold text-base font-bold text-[#0D223F]'>No products match these filters.</p>
+            <p className='mt-1 text-xs text-[#445869]'>Try adjusting your search query or category filters.</p>
             <button
               type='button'
               onClick={resetFilters}
-              className='mt-3 text-sm font-semibold text-teal-700 hover:underline'
+              className='mt-4 rounded-full bg-[#00BFA5] px-6 py-2 font-cairo-bold text-xs font-bold text-[#0D223F] shadow-sm hover:brightness-110'
             >
-              Reset filters
+              Reset all filters
             </button>
           </div>
         )}
 
-        <p className='mt-6 text-xs text-[#0D3241]/60'>
-          Catalogue preview • final product range to confirm
-        </p>
       </div>
     </section>
   )

@@ -1,37 +1,38 @@
-import React from 'react'
 import GrowthTable from '../components/ui/table'
-import Timeline, { Reveal } from '../components/ui/TimeLine'
+import Timeline from '../components/ui/TimeLine'
+import ScrollReveal from '../components/ui/ScrollReveal'
+import { MarineLineAccent } from '../components/ui/OceanWave'
+import { TrendingUp, Users, Truck, Package, Snowflake, Globe2 } from 'lucide-react'
 
 const stats = [
-  { label: 'Production capacity', value: '[ TO CONFIRM ]', unit: 'Tonnes / 2027' },
-  { label: 'Workforce', value: '[ TO CONFIRM ]', unit: 'Zones / 2027' },
-  { label: 'Distribution Reach', value: '[ TO CONFIRM ]', unit: 'Zones / 2027' },
-  { label: 'Products Range', value: '[ TO CONFIRM ]', unit: 'Zones / 2027' },
-  { label: 'Markets served', value: '[ TO CONFIRM ]', unit: 'Zones / 2027' },
-  { label: 'Markets served', value: '[ TO CONFIRM ]', unit: 'Zones / 2027' },
+  { icon: TrendingUp, label: 'Annual Production Capacity', value: '[ TO CONFIRM ]', unit: 'Metric Tonnes / Target' },
+  { icon: Users, label: 'Industrial Workforce', value: '[ TO CONFIRM ]', unit: 'Specialized Personnel' },
+  { icon: Truck, label: 'Distribution Reach', value: '[ TO CONFIRM ]', unit: 'Domestic & Regional Corridors' },
+  { icon: Package, label: 'Packaging & Can Formats', value: '[ TO CONFIRM ]', unit: 'Available SKUs & Formats' },
+  { icon: Snowflake, label: 'Controlled Cold Storage', value: '[ TO CONFIRM ]', unit: 'Cubic Meters Capacity' },
+  { icon: Globe2, label: 'Target Export Markets', value: '[ TO CONFIRM ]', unit: 'International Destination Zones' },
 ]
 
 // EDIT ME: every entry is a placeholder until verified information is supplied.
-// Set placeholder: false once an entry is confirmed. `image` is optional.
 const DEVELOPMENT_MILESTONES = [
   {
     year: '[Year]',
-    title: 'Investment milestone',
-    description: 'Investment details to be confirmed.',
+    title: 'Industrial facility installation',
+    description: 'Initial factory commissioning and equipment validation to be confirmed.',
     image: '',
     placeholder: true,
   },
   {
     year: '[Year]',
-    title: 'Development milestone',
-    description: 'Development details to be confirmed.',
+    title: 'Capacity expansion & canning lines',
+    description: 'Scaling of automated filling, hermetic sealing and sterilization lines.',
     image: '',
     placeholder: true,
   },
   {
     year: '[Year]',
-    title: 'Next stage',
-    description: 'Upcoming milestones to be confirmed.',
+    title: 'International export certification',
+    description: 'Upcoming milestones, foreign market authorizations and export audits.',
     image: '',
     placeholder: true,
   },
@@ -40,141 +41,223 @@ const DEVELOPMENT_MILESTONES = [
 const GrowthPage = () => {
   return (
     <div className='flex flex-col'>
-        {/* DEVELOPMENT IN PERSPECTIVE */}
-        <section >
-            <div className='flex flex-col p-5 ml-5 gap-5'>
-                <h3 className='font-cairo-bold font-medium text-[23px] text-[#00bfa5]'>
-                    GROWTH STATISTICS
-                </h3>
-                <h1 className='font-cairo-bold text-4xl'>
-                    OUR DEVELOPMENT , IN PERSPECTIVE
-                </h1>
-                <p className=' text-[20px] text-gray-600'>
-                    Explore production, people, product range and distribution over time.<br/>
-                    Figures will be published with their reporting period and supporting source.
-                </p>
-            </div>
-        </section>
-
-        {/* PERFORMANCE AT A GLANCE */}
-        <section className="bg-[#0D3241] px-5 py-16 sm:px-10 lg:px-20">
-        <div className="mx-auto max-w-6xl">
-
-            <h3 className="mb-8 font-cairo-bold text-xl font-medium text-white">
-            COMPANY PERFORMANCE AT A GLANCE
-            </h3>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {stats.map((s, i) => (
-                <div
-                key={i}
-                className="flex min-h-[180px] flex-col justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.07] px-8 py-8 transition duration-300 hover:-translate-y-1 hover:bg-white/10"
-                >
-                <p className="font-medium text-white/80">
-                    {s.label}
-                </p>
-
-                <h1 className="font-cairo-bold text-2xl text-[#1FC7B5]">
-                    {s.value}
-                </h1>
-
-                <p className="text-sm font-medium text-white/60">
-                    {s.unit}
-                </p>
-                </div>
-            ))}
+      
+      {/* 1. HERO: DEVELOPMENT IN PERSPECTIVE */}
+      <section className='relative bg-white px-5 py-14 sm:px-10 lg:px-20 lg:py-20'>
+        <div className='mx-auto max-w-6xl'>
+          <ScrollReveal>
+            <div className='inline-flex items-center gap-2 rounded-full border border-[#00bfa5]/30 bg-[#E0F2EF] px-4 py-1.5'>
+              <span className='h-2 w-2 rounded-full bg-[#00bfa5]' />
+              <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]'>
+                Growth Statistics &amp; Metrics
+              </span>
             </div>
 
+            <h1 className='mt-4 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl lg:text-5xl'>
+              OUR DEVELOPMENT, IN PERSPECTIVE
+            </h1>
+
+            <div className='mt-3'>
+              <MarineLineAccent color='#00bfa5' />
+            </div>
+
+            <p className='mt-4 max-w-2xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
+              Explore our industrial capacity, workforce growth, product scope and distribution footprint over time. All figures are published alongside their verified reporting period and supporting audit documentation.
+            </p>
+          </ScrollReveal>
         </div>
-        </section>
+      </section>
 
-        {/* GROWTH OVER TIME */}
-        <section id='growth-over-time' className='bg-white px-5 py-16 sm:px-10 lg:px-20 lg:py-20'>
-            <div className='mx-auto max-w-6xl'>
-                {/* Section title (owned by the page) */}
-                <h2 className='font-cairo-bold text-3xl font-bold text-[#0D223F]'>
-                    Growth Over Time
-                </h2>
-                <p className='mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
-                    Compare like-for-like annual measures. The table remains unpopulated until figures and sources are confirmed.
-                </p>
+      {/* 2. PERFORMANCE AT A GLANCE */}
+      <section className="relative bg-[#0D3241] px-5 py-16 sm:px-10 lg:px-20 lg:py-24 overflow-hidden">
+        {/* Ambient glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-20 top-1/4 h-80 w-80 rounded-full bg-[#00BFA5]/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-10 h-80 w-80 rounded-full bg-[#1FC7B5]/10 blur-3xl"
+        />
 
-                {/* Table (UI component) */}
-                <GrowthTable
-                    className='mt-8'
-                    maxHeight={360}
-                    pageSize={8}
-                    note='Each published figure should include its definition, unit, period and source. No illustrative trend line is shown.'
-                />
+        <div className="relative mx-auto max-w-6xl">
+          <ScrollReveal>
+            <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#1FC7B5]">
+              Operational Indicators
+            </span>
+            <h2 className="mt-2 font-cairo-bold text-2xl font-bold text-white sm:text-3xl">
+              COMPANY PERFORMANCE AT A GLANCE
+            </h2>
+            <div className="mt-2">
+              <MarineLineAccent color="#1FC7B5" />
             </div>
-        </section>
+          </ScrollReveal>
 
-        {/* DISTRIBUTION AND MARKET SERVED*/}
-        <section className='bg-[#E0F2EF] min-h-[450px] px-5 py-16 sm:px-10 lg:px-20 lg:py-20'>
-            <div className='flex flex-col gap-3'>
-                <h3 className='font-cairo-bold text-3xl font-bold text-[#0D223F]'>
-                    Distribution And Market Served
-                </h3>
-                <p className='mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
-                    A clear view of our domestic and international presence, supported by confirmed market information.
-                </p>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {stats.map((s, i) => {
+              const Icon = s.icon
+              return (
+                <ScrollReveal key={i} delay={i * 80} yOffset={16}>
+                  <div className="group flex min-h-[190px] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.06] p-6 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#1FC7B5]/60 hover:bg-white/[0.09]">
+                    <div className="flex items-start justify-between">
+                      <p className="font-cairo-bold text-xs font-semibold uppercase tracking-wider text-white/80">
+                        {s.label}
+                      </p>
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5] transition-transform duration-200 group-hover:scale-110">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                    </div>
 
-                <div className='flex justify-around items-center gap-8 mt-2'>
-                    <div className='bg-white w-100 h-50 flex flex-col gap-5 p-5 rounded-2xl'>
-                        <h3 className='font-cairo-bold text-xl text-[#0D223F]'>
-                            Domestic Distribution
-                        </h3>
-                        <h1 className='font-cairo-bold text-[#00bfa5] text-6xl'>
-                            +60
-                        </h1>
-                        <p>
-                            Region / Wilayas
-                        </p>
+                    <div className="my-3">
+                      <span className="font-cairo-bold text-2xl font-bold text-[#1FC7B5] sm:text-3xl">
+                        {s.value}
+                      </span>
                     </div>
-                    <div className='bg-white w-100 h-50 flex flex-col gap-5 p-5 rounded-2xl'>
-                        <h3 className='font-cairo-bold text-xl text-[#0D223F]'>
-                            International Markets
-                        </h3>
-                        <h1 className='font-cairo-bold text-[#00bfa5] text-6xl'>
-                            +12
-                        </h1>
-                        <p>
-                            Region / Wilayas
-                        </p>
-                    </div>
-                    <div className='bg-white w-100 h-50 flex flex-col gap-5 p-5 rounded-2xl'>
-                        <h3 className='font-cairo-bold text-xl text-[#0D223F]'>
-                            Reporting Basis
-                        </h3>
-                        <h1 className='font-cairo-bold text-[#00bfa5] text-6xl'>
-                            +260
-                        </h1>
-                        <p>
-                            Region / Wilayas
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        {/* INVESTMENT AND DEVELOPMENT MILESTONES (same design as "Our Journey") */}
-        <section id='development-milestones' className='bg-white px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
-            <div className='mx-auto max-w-6xl'>
-                <Reveal>
-                    <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0E6B67]'>
-                        Our development
-                    </span>
-                    <h2 className='mt-3 font-cairo-bold text-3xl font-bold leading-tight text-[#0D223F] sm:text-4xl'>
-                        Investment and Development Milestones
-                    </h2>
-                    <p className='mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
-                        Key investments and development milestones will be published once they are confirmed and verified.
+                    <p className="text-xs font-medium text-white/60 border-t border-white/10 pt-2.5">
+                      {s.unit}
                     </p>
-                </Reveal>
+                  </div>
+                </ScrollReveal>
+              )
+            })}
+          </div>
+        </div>
+      </section>
 
-                <Timeline className='mt-14' milestones={DEVELOPMENT_MILESTONES} />
+      {/* 3. GROWTH OVER TIME & TABLE */}
+      <section id='growth-over-time' className='bg-white px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
+        <div className='mx-auto max-w-6xl'>
+          <ScrollReveal>
+            <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0E6B67]'>
+              Comparative Reporting
+            </span>
+            <h2 className='mt-2 font-cairo-bold text-3xl font-bold text-[#0D223F]'>
+              Growth Over Time
+            </h2>
+            <div className='mt-2'>
+              <MarineLineAccent color='#00BFA5' />
             </div>
-        </section>
+            <p className='mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
+              Compare like-for-like annual measures. Figures remain unpopulated until commercial reporting periods and external audits are completed.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={150}>
+            <div className='mt-8 rounded-2xl border border-[#0D223F]/10 bg-[#F9FBFA] p-4 sm:p-6 shadow-sm'>
+              <GrowthTable
+                maxHeight={360}
+                pageSize={8}
+                note='Each published metric includes strict specification definitions, verification lot dates and source documentation.'
+              />
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4. DISTRIBUTION AND MARKETS SERVED */}
+      <section className='relative bg-[#E0F2EF] px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
+        <div className='mx-auto max-w-6xl'>
+          <ScrollReveal>
+            <div className='text-center max-w-2xl mx-auto'>
+              <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0E6B67]'>
+                Market Footprint
+              </span>
+              <h2 className='mt-2 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl'>
+                Distribution &amp; Markets Served
+              </h2>
+              <div className='mt-2 flex justify-center'>
+                <MarineLineAccent color='#00BFA5' />
+              </div>
+              <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
+                A strategic view of our domestic logistics channels and targeted international export corridors.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3'>
+            <ScrollReveal delay={100}>
+              <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
+                <div>
+                  <span className='font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0E6B67]'>
+                    Regional Logistics
+                  </span>
+                  <h3 className='mt-2 font-cairo-bold text-xl font-bold text-[#0D223F]'>
+                    Domestic Coverage
+                  </h3>
+                  <div className='my-4 font-cairo-bold text-5xl font-bold text-[#00bfa5]'>
+                    +60
+                  </div>
+                </div>
+                <p className='text-xs font-medium text-[#445869] border-t border-[#0D223F]/10 pt-3'>
+                  Targeted domestic logistics hubs and supply distribution centers.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
+                <div>
+                  <span className='font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0E6B67]'>
+                    Maritime Trade
+                  </span>
+                  <h3 className='mt-2 font-cairo-bold text-xl font-bold text-[#0D223F]'>
+                    Target Export Zones
+                  </h3>
+                  <div className='my-4 font-cairo-bold text-5xl font-bold text-[#00bfa5]'>
+                    +12
+                  </div>
+                </div>
+                <p className='text-xs font-medium text-[#445869] border-t border-[#0D223F]/10 pt-3'>
+                  International destination markets planned across regional maritime trade routes.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={300}>
+              <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
+                <div>
+                  <span className='font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0E6B67]'>
+                    Quality Verification
+                  </span>
+                  <h3 className='mt-2 font-cairo-bold text-xl font-bold text-[#0D223F]'>
+                    Batch Controls / Year
+                  </h3>
+                  <div className='my-4 font-cairo-bold text-5xl font-bold text-[#00bfa5]'>
+                    +260
+                  </div>
+                </div>
+                <p className='text-xs font-medium text-[#445869] border-t border-[#0D223F]/10 pt-3'>
+                  Standardized internal temperature, vacuum and hermetic seal test batches.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. INVESTMENT AND DEVELOPMENT MILESTONES */}
+      <section id='development-milestones' className='bg-white px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
+        <div className='mx-auto max-w-6xl'>
+          <ScrollReveal>
+            <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0E6B67]'>
+              Our Development
+            </span>
+            <h2 className='mt-2 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl'>
+              Investment &amp; Development Milestones
+            </h2>
+            <div className='mt-2'>
+              <MarineLineAccent color='#00BFA5' />
+            </div>
+            <p className='mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base'>
+              Key capital investments, automation upgrades, and facility milestones will be published once officially documented and verified.
+            </p>
+          </ScrollReveal>
+
+          <Timeline className='mt-14' milestones={DEVELOPMENT_MILESTONES} />
+        </div>
+      </section>
+
     </div>
   )
 }

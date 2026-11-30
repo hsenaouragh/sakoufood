@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import ProductCatalogue from '../components/productsCatalogue'
 import ProductSpecs from '../components/productsSpecs'
+import ContactCTA from '../components/ui/contactCTA'
 
 const ProductsPage = () => {
   // The selected product is shared: the catalogue highlights its card,
@@ -25,6 +26,9 @@ const ProductsPage = () => {
     scrollTo(document.getElementById('products'))
   }
 
+  // "Request information" in the specs panel scrolls to the contact section below
+  const handleRequestInfo = () => scrollTo(document.getElementById('contact-cta'))
+
   return (
     <div>
       <ProductCatalogue selectedId={selectedId} onSelectProduct={handleSelect} />
@@ -35,8 +39,15 @@ const ProductsPage = () => {
           onChange={setSelectedId}
           open={selectedId !== null}
           onClose={handleClose}
+          onRequestInfo={handleRequestInfo}
         />
       </div>
+
+      {/* CONTACT / DOWNLOAD CATALOGUE */}
+      <ContactCTA
+        // catalogueUrl='/files/sakou-catalogue.pdf'  // add once the PDF exists
+        // contactTo='/Contact'                       // your real contact route
+      />
     </div>
   )
 }

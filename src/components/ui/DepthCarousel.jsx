@@ -53,22 +53,24 @@ const DepthCarousel = ({
 
   const [active, setActive] = useState(0);
 
-  onChangeRef.current = onChange;
-  cfgRef.current = {
-    count,
-    depth,
-    spread,
-    tilt,
-    tiltDirection,
-    visibleCards,
-    falloff,
-    blur,
-    duration,
-    ease,
-    loop,
-    cardWidth,
-    autoplayDelay
-  };
+  useEffect(() => {
+    onChangeRef.current = onChange;
+    cfgRef.current = {
+      count,
+      depth,
+      spread,
+      tilt,
+      tiltDirection,
+      visibleCards,
+      falloff,
+      blur,
+      duration,
+      ease,
+      loop,
+      cardWidth,
+      autoplayDelay
+    };
+  });
 
   const layout = useCallback(pos => {
     const cfg = cfgRef.current;
@@ -363,6 +365,9 @@ const DepthCarousel = ({
               src={item.image}
               alt={item.alt || ''}
               draggable={false}
+              onError={(e) => {
+                e.currentTarget.src = 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?auto=format&fit=crop&w=800&q=80'
+              }}
             />
             <span
               className="pointer-events-none absolute inset-0 opacity-0 mix-blend-multiply"

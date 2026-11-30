@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /* ------------------------------------------------------------------ */
 /* DATA: edit here. Replace placeholders only with confirmed figures.  */
@@ -32,14 +32,10 @@ const Cell = ({ value, strong = false }) =>
 // Fade/slide in when scrolled into view (disabled for reduced motion)
 const useInView = () => {
   const ref = useRef(null)
-  const [shown, setShown] = useState(false)
+  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined')
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-    if (typeof IntersectionObserver === 'undefined') {
-      setShown(true)
-      return
-    }
+    if (!el || typeof IntersectionObserver === 'undefined') return
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {

@@ -1,18 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /* Fades/slides content in when it enters the viewport.
    Disabled automatically for users with prefers-reduced-motion. */
 export const Reveal = ({ children, delay = 0, className = '' }) => {
   const ref = useRef(null)
-  const [shown, setShown] = useState(false)
+  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-    if (typeof IntersectionObserver === 'undefined') {
-      setShown(true)
-      return
-    }
+    if (!el || typeof IntersectionObserver === 'undefined') return
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

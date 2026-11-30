@@ -1,6 +1,3 @@
-
-import React from "react";
-
 const Button = ({
   children,
   variant = "primary",
@@ -10,13 +7,16 @@ const Button = ({
   ...props
 }) => {
   const styles = {
-    base: "inline-flex items-center justify-center min-h-[50px] px-8 py-3.5 rounded-full font-cairo-bold text-base font-bold leading-normal text-white whitespace-nowrap no-underline cursor-pointer transition-all duration-200 ease-in-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#4ae0d2] focus-visible:ring-offset-[3px]",
+    base: "inline-flex items-center justify-center min-h-[50px] px-8 py-3.5 rounded-full font-cairo-bold text-sm sm:text-base font-bold leading-normal text-white whitespace-nowrap no-underline cursor-pointer transition-all duration-200 ease-in-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00BFA5] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
 
     primary:
-      "border border-transparent bg-[#0d2137] hover:bg-[#173b5f] hover:shadow-[0_10px_24px_rgba(0,0,0,0.2)]",
+      "border border-transparent bg-[#0D223F] text-white hover:bg-[#00BFA5] hover:text-[#0D223F] hover:shadow-lg shadow-sm",
 
     secondary:
-      "border-[1.5px] border-white bg-transparent hover:bg-white/15",
+      "border border-white/60 bg-transparent text-white hover:bg-white hover:text-[#0D223F] backdrop-blur-sm",
+
+    turquoise:
+      "border border-transparent bg-[#00BFA5] text-[#0D223F] hover:bg-white hover:text-[#0D223F] shadow-md shadow-[#00BFA5]/20",
   };
 
   return (

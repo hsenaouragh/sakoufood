@@ -1,119 +1,169 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import DepthCarousel from './ui/DepthCarousel'
-import Button from './ui/button'
-
-// Replace the images, names and descriptions with your real products.
-// Put the image files in /public/products/ (or change the paths).
-const products = [
-  {
-    image: '/products/product-1.jpg',
-    alt: 'Product one',
-    name: 'Product One',
-    description:
-      'A short, clear description of this product: what it is, who it is for, and what makes it stand out.',
-  },
-  {
-    image: '/products/product-2.jpg',
-    alt: 'Product two',
-    name: 'Product Two',
-    description:
-      'Describe the key benefits, materials or ingredients, and typical use of this product in a couple of sentences.',
-  },
-  {
-    image: '/products/product-3.jpg',
-    alt: 'Product three',
-    name: 'Product Three',
-    description:
-      'Another product description. Keep each one around the same length so the layout stays stable.',
-  },
-  {
-    image: '/products/product-4.jpg',
-    alt: 'Product four',
-    name: 'Product Four',
-    description:
-      'Highlight what customers love about this product and why it belongs in your range.',
-  },
-  {
-    image: '/products/product-4.jpg',
-    alt: 'Product four',
-    name: 'Product Four',
-    description:
-      'Highlight what customers love about this product and why it belongs in your range.',
-  },
-]
+import ScrollReveal from './ui/ScrollReveal'
+import { MarineLineAccent, OceanWave } from './ui/OceanWave'
+import PRODUCTS from '../data/products'
 
 const Products = () => {
   const [activeIndex, setActiveIndex] = useState(0)
   const infoRef = useRef(null)
-  const activeProduct = products[activeIndex]
+  const activeProduct = PRODUCTS[activeIndex] || PRODUCTS[0]
+
+  // Prepare items for DepthCarousel
+  const carouselItems = PRODUCTS.map((p) => ({
+    image: p.image,
+    alt: p.name,
+    name: p.name,
+    description: p.description,
+  }))
 
   // Fade/slide the text in whenever the focused product changes
   useEffect(() => {
     if (!infoRef.current) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) return
+
     gsap.fromTo(
       infoRef.current,
       { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
     )
   }, [activeIndex])
 
   return (
-    <div className="bg-white min-h-[600px] flex flex-col items-center gap-10 p-10">
-      <div className="bg-blue-500 min-w-[200px] min-h-[35px] flex items-center justify-center rounded-2xl">
-        <h1 className="text-[#0D223F] font-cairo-bold font-bold">OUR PRODUCTS</h1>
-      </div>
+    <section id="products" className="relative bg-white pt-16 pb-20 sm:pt-20 sm:pb-24">
+      <div className="mx-auto flex max-w-6xl flex-col items-center px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <ScrollReveal>
+          <div className="flex flex-col items-center text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/30 bg-[#E0F2EF] px-5 py-1.5 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#00BFA5]" />
+              <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]">
+                Our Products
+              </span>
+            </div>
 
-      <div className="w-full max-w-6xl flex items-center justify-center gap-8 md:gap-10">
-        {/* Left: carousel */}
-        <div className="h-[460px] w-[50%]">
-          <DepthCarousel
-            items={products}
-            onChange={(index) => setActiveIndex(index)}
-            depth={220}
-            spread={90}
-            tilt={22}
-            tiltDirection="right"
-            perspective={1400}
-            visibleCards={4}
-            falloff={0.2}
-            blur={6}
-            autoplay
-            loop
-            cardWidth={300}
-            cardHeight={380}
-            radius={18}
-            tint="#05060a"
-            duration={700}
-            ease="power3.out"
-            autoplayDelay={3200}
-            showControls
-            showIndicators
-          />
-        </div>
-
-        {/* Middle: divider (horizontal on mobile, vertical on md+) */}
-        <div className="h-px w-full bg-[#0D223F]/20 md:h-64 md:w-px" />
-
-        {/* Right: name + description of the focused product */}
-        <div className="min-h-[200px] flex items-center">
-          <div ref={infoRef} className="flex flex-col gap-4">
-            <span className="text-sm font-semibold tracking-widest text-blue-500">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')}
-            </span>
-            <h2 className="text-3xl font-bold text-[#0D223F] font-cairo-bold">
-              {activeProduct.name}
+            <h2 className="mt-4 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl">
+              SELECTED SEAFOOD RANGE
             </h2>
-            <p className="text-base leading-relaxed text-[#0D223F]/70 max-w-md">
-              {activeProduct.description}
+            <div className="mt-2 flex items-center justify-center">
+              <MarineLineAccent color="#00BFA5" />
+            </div>
+            <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base">
+              Explore our premium wild-caught tuna and sardine lines, processed under rigorous international quality and hygiene standards.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
+
+        {/* Carousel & Featured Product Details */}
+        <ScrollReveal delay={200} className="w-full mt-12">
+          <div className="flex flex-col items-center justify-center gap-8 rounded-3xl border border-[#0D223F]/5 bg-[#F9FBFA] p-6 shadow-sm sm:p-10 lg:flex-row lg:items-center lg:gap-14">
+            
+            {/* Carousel Side */}
+            <div className="relative flex h-[420px] w-full max-w-[340px] sm:h-[460px] sm:max-w-[420px] lg:w-[48%] items-center justify-center">
+              <DepthCarousel
+                items={carouselItems}
+                onChange={(index) => setActiveIndex(index)}
+                depth={200}
+                spread={80}
+                tilt={20}
+                tiltDirection="right"
+                perspective={1200}
+                visibleCards={4}
+                falloff={0.2}
+                blur={4}
+                autoplay
+                loop
+                cardWidth={280}
+                cardHeight={360}
+                radius={20}
+                tint="#0D223F"
+                duration={650}
+                ease="power3.out"
+                autoplayDelay={3600}
+                showControls
+                showIndicators
+              />
+            </div>
+
+            {/* Divider */}
+            <div className="h-px w-full bg-[#0D223F]/10 lg:h-72 lg:w-px" />
+
+            {/* Product Details Side */}
+            <div className="flex w-full flex-col justify-center lg:w-[48%]">
+              <div ref={infoRef} className="flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                  <span className="font-cairo-bold text-xs font-bold tracking-widest text-[#00BFA5] uppercase">
+                    {activeProduct.family} · {activeProduct.flavor}
+                  </span>
+                  <span className="text-xs font-semibold text-[#445869]/50">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(PRODUCTS.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 className="font-cairo-bold text-2xl font-bold text-[#0D223F] sm:text-3xl">
+                  {activeProduct.name}
+                </h3>
+
+                <p className="text-sm font-medium leading-relaxed text-[#445869] sm:text-base">
+                  {activeProduct.description}
+                </p>
+
+                {/* Quick Spec Highlights */}
+                <div className="mt-2 grid grid-cols-2 gap-3 rounded-xl border border-[#0D223F]/10 bg-white p-4 text-xs">
+                  <div>
+                    <span className="font-semibold text-[#0E6B67]">Pack Size:</span>
+                    <p className="mt-0.5 text-[#445869]">{activeProduct.packSize}</p>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-[#0E6B67]">Packaging:</span>
+                    <p className="mt-0.5 text-[#445869]">{activeProduct.packaging?.type || 'Metal can'}</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center gap-4">
+                  <Link
+                    to="/Products"
+                    className="inline-flex items-center justify-center rounded-lg bg-[#0D223F] px-6 py-3 font-cairo-bold text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#00BFA5] hover:text-[#0D223F]"
+                  >
+                    View Specifications
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </ScrollReveal>
+
+        {/* Global CTA */}
+        <ScrollReveal delay={300} className="mt-12">
+          <Link
+            to="/Products"
+            className="group inline-flex items-center justify-center gap-3 rounded-full border-2 border-[#0D223F] bg-white px-8 py-3.5 font-cairo-bold text-sm font-bold text-[#0D223F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D223F] hover:text-white"
+          >
+            <span>Explore Complete Catalogue</span>
+            <svg
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </Link>
+        </ScrollReveal>
+
       </div>
-      <Button>
-        CHECK PRODUCTS CATALOGUE
-      </Button>
-    </div>
+
+      {/* Wave transition into pale mint info section */}
+      <div className="absolute bottom-0 left-0 right-0">
+        <OceanWave fill="#E0F2EF" height="h-8 sm:h-12" />
+      </div>
+    </section>
   )
 }
 

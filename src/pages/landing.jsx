@@ -1,4 +1,3 @@
-import React from 'react'
 import Hero from '../components/hero'
 import Products from '../components/products'
 import Info from '../components/info'

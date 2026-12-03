@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import gsap from 'gsap'
+import { gsap, useGSAP, prefersReducedMotion, ANIMATION_TOKENS } from '../animations/gsapConfig'
 import DepthCarousel from './ui/DepthCarousel'
-import ScrollReveal from './ui/ScrollReveal'
+import ScrollReveal from './animations/ScrollReveal'
 import { MarineLineAccent, OceanWave } from './ui/OceanWave'
 import PRODUCTS from '../data/products'
 
 const Products = () => {
   const [activeIndex, setActiveIndex] = useState(0)
+  const sectionRef = useRef(null)
   const infoRef = useRef(null)
+  const isFirstRender = useRef(true)
   const activeProduct = PRODUCTS[activeIndex] || PRODUCTS[0]
 
   // Prepare items for DepthCarousel
@@ -19,25 +21,36 @@ const Products = () => {
     description: p.description,
   }))
 
-  // Fade/slide the text in whenever the focused product changes
-  useEffect(() => {
-    if (!infoRef.current) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
+  // Fade/slide the text in whenever the focused product changes (skip initial mount)
+  useGSAP(
+    () => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false
+        return
+      }
+      if (!infoRef.current || prefersReducedMotion()) return
 
-    gsap.fromTo(
-      infoRef.current,
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
-    )
-  }, [activeIndex])
+      gsap.fromTo(
+        infoRef.current,
+        { opacity: 0, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: ANIMATION_TOKENS.duration.fast,
+          ease: ANIMATION_TOKENS.ease.smooth,
+          clearProps: 'transform,opacity',
+        }
+      )
+    },
+    { scope: sectionRef, dependencies: [activeIndex] }
+  )
 
   return (
-    <section id="products" className="relative bg-white pt-16 pb-20 sm:pt-20 sm:pb-24">
+    <section ref={sectionRef} id="products" className="relative bg-white pt-16 pb-20 sm:pt-20 sm:pb-24">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal y={24}>
           <div className="flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/30 bg-[#E0F2EF] px-5 py-1.5 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-[#00BFA5]" />
@@ -59,7 +72,7 @@ const Products = () => {
         </ScrollReveal>
 
         {/* Carousel & Featured Product Details */}
-        <ScrollReveal delay={200} className="w-full mt-12">
+        <ScrollReveal delay={0.14} y={28} scale={0.985} className="mt-12 w-full">
           <div className="flex flex-col items-center justify-center gap-8 rounded-3xl border border-[#0D223F]/5 bg-[#F9FBFA] p-6 shadow-sm sm:p-10 lg:flex-row lg:items-center lg:gap-14">
             
             {/* Carousel Side */}
@@ -139,7 +152,7 @@ const Products = () => {
         </ScrollReveal>
 
         {/* Global CTA */}
-        <ScrollReveal delay={300} className="mt-12">
+        <ScrollReveal delay={0.2} y={20} className="mt-12">
           <Link
             to="/Products"
             className="group inline-flex items-center justify-center gap-3 rounded-full border-2 border-[#0D223F] bg-white px-8 py-3.5 font-cairo-bold text-sm font-bold text-[#0D223F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D223F] hover:text-white"

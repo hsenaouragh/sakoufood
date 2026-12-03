@@ -1,10 +1,15 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Award, ShieldCheck, FileCheck, Target, Compass, HeartHandshake } from 'lucide-react'
 import SakouBg from '../assets/sakou-bg.png'
 import Timeline from '../components/ui/TimeLine'
-import ScrollReveal from '../components/ui/ScrollReveal'
+import ScrollReveal from '../components/animations/ScrollReveal'
+import StaggerReveal from '../components/animations/StaggerReveal'
+import ParallaxImage from '../components/animations/ParallaxImage'
 import { MarineLineAccent } from '../components/ui/OceanWave'
 import ImageWithSkeleton from '../components/ui/ImageWithSkeleton'
+import usePageAnimations from '../hooks/usePageAnimations'
+import { refreshScrollTrigger } from '../animations/gsapConfig'
 
 /* ==================================================================
    DATA: edit here, the sections below are fully data-driven
@@ -135,8 +140,60 @@ const CategoryCard = ({ item }) => {
    PAGE COMPONENT
 ================================================================== */
 const InfoPage = () => {
+  const pageRef = useRef(null)
+
+  usePageAnimations(
+    ({ gsap, mm, tokens }) => {
+      mm.add(tokens.breakpoints.motionAllowed, () => {
+        const paths = pageRef.current?.querySelectorAll('[data-marine-line] path')
+        paths?.forEach((path) => {
+          const len = path.getTotalLength?.()
+          if (!len) return
+          gsap.fromTo(
+            path,
+            { strokeDasharray: len, strokeDashoffset: len },
+            {
+              strokeDashoffset: 0,
+              duration: 0.9,
+              ease: tokens.ease.smooth,
+              scrollTrigger: {
+                trigger: path,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          )
+        })
+      })
+
+      mm.add(
+        `${tokens.breakpoints.motionAllowed} and ${tokens.breakpoints.desktop}`,
+        () => {
+          const ctaSection = pageRef.current?.querySelector('#work-with-us')
+          if (!ctaSection) return
+
+          gsap.fromTo(
+            '[data-info-glow]',
+            { yPercent: -10 },
+            {
+              yPercent: 12,
+              ease: tokens.ease.none,
+              scrollTrigger: {
+                trigger: ctaSection,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.7,
+              },
+            }
+          )
+        }
+      )
+    },
+    { scope: pageRef }
+  )
+
   return (
-    <div className='flex flex-col'>
+    <div ref={pageRef} className='flex flex-col'>
       
       {/* 1. EDITORIAL HERO SECTION */}
       <section className='relative bg-white px-5 py-14 sm:px-10 lg:px-20 lg:py-24'>
@@ -145,7 +202,7 @@ const InfoPage = () => {
             
             {/* Left: Text Content */}
             <div className='lg:col-span-7'>
-              <ScrollReveal>
+              <ScrollReveal immediate y={22}>
                 <div className='inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/30 bg-[#E0F2EF] px-4 py-1.5'>
                   <span className='h-2 w-2 rounded-full bg-[#00BFA5]' />
                   <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]'>
@@ -157,7 +214,7 @@ const InfoPage = () => {
                   WHO WE ARE
                 </h1>
 
-                <div className='mt-3'>
+                <div data-marine-line className='mt-3'>
                   <MarineLineAccent color='#00BFA5' />
                 </div>
 
@@ -172,13 +229,13 @@ const InfoPage = () => {
                 <div className='mt-8 flex flex-wrap gap-4'>
                   <a
                     href='#mission-values'
-                    className='inline-flex items-center justify-center rounded-xl bg-[#0D223F] px-6 py-3 font-cairo-bold text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-[#00BFA5] hover:text-[#0D223F] transition-all'
+                    className='inline-flex items-center justify-center rounded-xl bg-[#0D223F] px-6 py-3 font-cairo-bold text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all hover:bg-[#00BFA5] hover:text-[#0D223F]'
                   >
                     Our Mission & Values
                   </a>
                   <a
                     href='#our-commitment'
-                    className='inline-flex items-center justify-center rounded-xl border border-[#0D223F]/20 px-6 py-3 font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0D223F] hover:border-[#0D223F] transition-all'
+                    className='inline-flex items-center justify-center rounded-xl border border-[#0D223F]/20 px-6 py-3 font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0D223F] transition-all hover:border-[#0D223F]'
                   >
                     Quality Commitment
                   </a>
@@ -188,15 +245,18 @@ const InfoPage = () => {
 
             {/* Right: Authentic Facility/Brand Imagery */}
             <div className='lg:col-span-5'>
-              <ScrollReveal delay={200}>
+              <ScrollReveal immediate clip clipDirection='up' y={20} delay={0.14}>
                 <div className='group relative overflow-hidden rounded-3xl border border-[#0D223F]/10 shadow-xl'>
-                  <img
-                    src={SakouBg}
-                    alt='Sakou Food corporate production facilities'
-                    className='h-[340px] sm:h-[400px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
-                  />
-                  <div className='absolute inset-0 bg-gradient-to-t from-[#0D223F]/85 via-transparent to-transparent' />
-                  <div className='absolute bottom-5 left-5 right-5 text-white'>
+                  <ParallaxImage yPercent={7} scale={1.1} className='h-[340px] w-full sm:h-[400px]'>
+                    <img
+                      src={SakouBg}
+                      alt='Sakou Food corporate production facilities'
+                      onLoad={refreshScrollTrigger}
+                      className='h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                    />
+                  </ParallaxImage>
+                  <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D223F]/85 via-transparent to-transparent' />
+                  <div className='pointer-events-none absolute bottom-5 left-5 right-5 text-white'>
                     <span className='font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#00BFA5]'>
                       Canning Excellence
                     </span>
@@ -216,15 +276,15 @@ const InfoPage = () => {
       <section id='mission-values' className='relative bg-[#E0F2EF] px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
         <div className='mx-auto max-w-6xl'>
           
-          <ScrollReveal>
-            <div className='text-center max-w-2xl mx-auto'>
+          <ScrollReveal y={24}>
+            <div className='mx-auto max-w-2xl text-center'>
               <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0E6B67]'>
                 Strategic Foundation
               </span>
               <h2 className='mt-2 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl'>
                 MISSION, VISION AND VALUES
               </h2>
-              <div className='mt-2 flex justify-center'>
+              <div data-marine-line className='mt-2 flex justify-center'>
                 <MarineLineAccent color='#00BFA5' />
               </div>
               <p className='mt-3 text-sm font-medium text-[#445869]'>
@@ -233,60 +293,54 @@ const InfoPage = () => {
             </div>
           </ScrollReveal>
 
-          <div className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3'>
+          <StaggerReveal stagger={0.12} y={26} className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3'>
             
             {/* Mission */}
-            <ScrollReveal delay={100}>
-              <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
-                <div>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
-                    <Target className='h-6 w-6' />
-                  </div>
-                  <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
-                    MISSION
-                  </h3>
-                  <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
-                    Provide canned tuna and sardine products that consistently meet professional buyers’ requirements, with an uncompromising focus on food safety, organoleptic quality, and transparent documentation.
-                  </p>
+            <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
+              <div>
+                <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
+                  <Target className='h-6 w-6' />
                 </div>
+                <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
+                  MISSION
+                </h3>
+                <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
+                  Provide canned tuna and sardine products that consistently meet professional buyers’ requirements, with an uncompromising focus on food safety, organoleptic quality, and transparent documentation.
+                </p>
               </div>
-            </ScrollReveal>
+            </div>
 
             {/* Vision */}
-            <ScrollReveal delay={200}>
-              <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
-                <div>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
-                    <Compass className='h-6 w-6' />
-                  </div>
-                  <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
-                    VISION
-                  </h3>
-                  <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
-                    Build lasting, mutually beneficial alliances with international retail chains and seafood distributors through dependable supply cadence, adaptive packaging, and continuous process modernization.
-                  </p>
+            <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
+              <div>
+                <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
+                  <Compass className='h-6 w-6' />
                 </div>
+                <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
+                  VISION
+                </h3>
+                <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
+                  Build lasting, mutually beneficial alliances with international retail chains and seafood distributors through dependable supply cadence, adaptive packaging, and continuous process modernization.
+                </p>
               </div>
-            </ScrollReveal>
+            </div>
 
             {/* Values */}
-            <ScrollReveal delay={300}>
-              <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
-                <div>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
-                    <HeartHandshake className='h-6 w-6' />
-                  </div>
-                  <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
-                    VALUES
-                  </h3>
-                  <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
-                    Quality, transparency, and operational responsibility guide every stage of our work—from vessel offloading and hermetic sealing to commercial delivery and partner relations.
-                  </p>
+            <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
+              <div>
+                <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
+                  <HeartHandshake className='h-6 w-6' />
                 </div>
+                <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
+                  VALUES
+                </h3>
+                <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
+                  Quality, transparency, and operational responsibility guide every stage of our work—from vessel offloading and hermetic sealing to commercial delivery and partner relations.
+                </p>
               </div>
-            </ScrollReveal>
+            </div>
 
-          </div>
+          </StaggerReveal>
         </div>
       </section>
 
@@ -294,7 +348,7 @@ const InfoPage = () => {
       <section className='bg-white px-5 py-16 sm:px-10 lg:px-20 lg:py-20'>
         <div className='mx-auto max-w-6xl'>
           
-          <ScrollReveal>
+          <ScrollReveal y={24}>
             <div className='mb-10'>
               <span className='font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0E6B67]'>
                 Company Overview
@@ -308,94 +362,90 @@ const InfoPage = () => {
             </div>
           </ScrollReveal>
 
-          <div className='grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12'>
+          <StaggerReveal stagger={0.12} y={24} className='grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12'>
             
             {/* Left: Areas of expertise */}
-            <ScrollReveal delay={100}>
-              <div className='flex flex-col rounded-2xl border border-[#0D223F]/10 bg-[#F9FBFA] p-6 sm:p-8'>
-                <h3 className='font-cairo-bold text-lg font-bold text-[#0D223F]'>
-                  Areas of Expertise
-                </h3>
+            <div className='flex flex-col rounded-2xl border border-[#0D223F]/10 bg-[#F9FBFA] p-6 sm:p-8'>
+              <h3 className='font-cairo-bold text-lg font-bold text-[#0D223F]'>
+                Areas of Expertise
+              </h3>
 
-                <div className='mt-4 flex flex-col divide-y divide-[#0D223F]/10'>
-                  <div className='py-4'>
-                    <h4 className='font-cairo-bold text-sm font-bold text-[#0E6B67]'>
-                      Canned Seafood Specialization
-                    </h4>
-                    <p className='mt-1 text-xs leading-relaxed text-[#445869]'>
-                      High-grade tuna and sardine canning catering to retail brands, white-label contracts, and institutional food service.
-                    </p>
-                  </div>
-
-                  <div className='py-4'>
-                    <h4 className='font-cairo-bold text-sm font-bold text-[#0E6B67]'>
-                      Flexible Formats &amp; Packaging
-                    </h4>
-                    <p className='mt-1 text-xs leading-relaxed text-[#445869]'>
-                      Round cans, club formats, lithographed finishes, and master carton options tailored to regional distribution preferences.
-                    </p>
-                  </div>
-
-                  <div className='py-4'>
-                    <h4 className='font-cairo-bold text-sm font-bold text-[#0E6B67]'>
-                      International Quality Assurance
-                    </h4>
-                    <p className='mt-1 text-xs leading-relaxed text-[#445869]'>
-                      Ongoing batch inspection, hermetic seal validation, and rigorous cold chain management.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Right: Company details table */}
-            <ScrollReveal delay={200}>
-              <div className='rounded-2xl border border-[#00BFA5]/30 bg-[#E0F2EF]/40 p-6 sm:p-8'>
-                <h3 className='font-cairo-bold text-lg font-bold text-[#0D223F]'>
-                  Operational Profile
-                </h3>
-
-                <div className='mt-4 flex flex-col divide-y divide-[#0D223F]/10'>
-                  <div className='flex justify-between py-3 text-xs'>
-                    <span className='font-medium text-[#445869]'>Primary Activity</span>
-                    <span className='font-cairo-bold font-bold text-[#0D223F]'>Seafood Processing &amp; Canning</span>
-                  </div>
-                  <div className='flex justify-between py-3 text-xs'>
-                    <span className='font-medium text-[#445869]'>Core Species</span>
-                    <span className='font-cairo-bold font-bold text-[#0D223F]'>Tuna &amp; Sardines</span>
-                  </div>
-                  <div className='flex justify-between py-3 text-xs'>
-                    <span className='font-medium text-[#445869]'>Target Clientele</span>
-                    <span className='font-cairo-bold font-bold text-[#0D223F]'>Supermarkets, Wholesalers, Foodservice</span>
-                  </div>
-                  <div className='flex justify-between py-3 text-xs'>
-                    <span className='font-medium text-[#445869]'>Commercial Inquiries</span>
-                    <span className='font-cairo-bold font-bold text-[#00BFA5]'>Active &amp; Welcomed</span>
-                  </div>
+              <div className='mt-4 flex flex-col divide-y divide-[#0D223F]/10'>
+                <div className='py-4'>
+                  <h4 className='font-cairo-bold text-sm font-bold text-[#0E6B67]'>
+                    Canned Seafood Specialization
+                  </h4>
+                  <p className='mt-1 text-xs leading-relaxed text-[#445869]'>
+                    High-grade tuna and sardine canning catering to retail brands, white-label contracts, and institutional food service.
+                  </p>
                 </div>
 
-                <div className='mt-6 rounded-xl bg-white p-4 border border-[#0D223F]/5'>
-                  <p className='text-xs leading-relaxed text-[#445869]'>
-                    Commercial specifications, batch availability and delivery timelines are confirmed upon formal contact with our export desk.
+                <div className='py-4'>
+                  <h4 className='font-cairo-bold text-sm font-bold text-[#0E6B67]'>
+                    Flexible Formats &amp; Packaging
+                  </h4>
+                  <p className='mt-1 text-xs leading-relaxed text-[#445869]'>
+                    Round cans, club formats, lithographed finishes, and master carton options tailored to regional distribution preferences.
+                  </p>
+                </div>
+
+                <div className='py-4'>
+                  <h4 className='font-cairo-bold text-sm font-bold text-[#0E6B67]'>
+                    International Quality Assurance
+                  </h4>
+                  <p className='mt-1 text-xs leading-relaxed text-[#445869]'>
+                    Ongoing batch inspection, hermetic seal validation, and rigorous cold chain management.
                   </p>
                 </div>
               </div>
-            </ScrollReveal>
+            </div>
 
-          </div>
+            {/* Right: Company details table */}
+            <div className='rounded-2xl border border-[#00BFA5]/30 bg-[#E0F2EF]/40 p-6 sm:p-8'>
+              <h3 className='font-cairo-bold text-lg font-bold text-[#0D223F]'>
+                Operational Profile
+              </h3>
+
+              <div className='mt-4 flex flex-col divide-y divide-[#0D223F]/10'>
+                <div className='flex justify-between py-3 text-xs'>
+                  <span className='font-medium text-[#445869]'>Primary Activity</span>
+                  <span className='font-cairo-bold font-bold text-[#0D223F]'>Seafood Processing &amp; Canning</span>
+                </div>
+                <div className='flex justify-between py-3 text-xs'>
+                  <span className='font-medium text-[#445869]'>Core Species</span>
+                  <span className='font-cairo-bold font-bold text-[#0D223F]'>Tuna &amp; Sardines</span>
+                </div>
+                <div className='flex justify-between py-3 text-xs'>
+                  <span className='font-medium text-[#445869]'>Target Clientele</span>
+                  <span className='font-cairo-bold font-bold text-[#0D223F]'>Supermarkets, Wholesalers, Foodservice</span>
+                </div>
+                <div className='flex justify-between py-3 text-xs'>
+                  <span className='font-medium text-[#445869]'>Commercial Inquiries</span>
+                  <span className='font-cairo-bold font-bold text-[#00BFA5]'>Active &amp; Welcomed</span>
+                </div>
+              </div>
+
+              <div className='mt-6 rounded-xl border border-[#0D223F]/5 bg-white p-4'>
+                <p className='text-xs leading-relaxed text-[#445869]'>
+                  Commercial specifications, batch availability and delivery timelines are confirmed upon formal contact with our export desk.
+                </p>
+              </div>
+            </div>
+
+          </StaggerReveal>
 
           {/* Product Category Cards */}
           <div className='mt-12'>
-            <div className='mb-6'>
+            <ScrollReveal y={18} className='mb-6'>
               <h3 className='font-cairo-bold text-xl font-bold text-[#0D223F]'>
                 Our Main Product Lines
               </h3>
-            </div>
-            <div className='grid grid-cols-1 gap-6 sm:grid-cols-2'>
+            </ScrollReveal>
+            <StaggerReveal stagger={0.12} y={24} className='grid grid-cols-1 gap-6 sm:grid-cols-2'>
               {CATEGORIES.map((cat) => (
                 <CategoryCard key={cat.id} item={cat} />
               ))}
-            </div>
+            </StaggerReveal>
           </div>
 
         </div>
@@ -405,14 +455,14 @@ const InfoPage = () => {
       <section id='our-commitment' className='relative overflow-hidden bg-[#0d2137] px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
         <div className='mx-auto max-w-6xl'>
           
-          <ScrollReveal>
+          <ScrollReveal y={24}>
             <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#1FC7B5]'>
               Integrity &amp; Standards
             </span>
             <h2 className='mt-2 font-cairo-bold text-3xl font-bold text-white sm:text-4xl'>
               Quality Standards &amp; Responsibility
             </h2>
-            <div className='mt-2'>
+            <div data-marine-line className='mt-2'>
               <MarineLineAccent color='#1FC7B5' />
             </div>
           </ScrollReveal>
@@ -420,7 +470,7 @@ const InfoPage = () => {
           <div className='mt-10 grid gap-10 md:grid-cols-2 md:items-center md:gap-14'>
             
             {/* Left Column */}
-            <ScrollReveal delay={100}>
+            <ScrollReveal y={24} delay={0.08}>
               <div className='flex flex-col gap-5'>
                 <h3 className='font-cairo-bold text-xl font-bold text-[#1FC7B5]'>
                   Our Quality Commitment
@@ -432,11 +482,11 @@ const InfoPage = () => {
                   Contact our quality assurance desk for complete dossiers on sourcing zones, environmental commitments, and export certification compliance.
                 </p>
 
-                <div className='mt-4 flex flex-col gap-3'>
+                <StaggerReveal stagger={0.1} y={18} className='mt-4 flex flex-col gap-3'>
                   {COMMITMENTS.map((c) => {
                     const Icon = c.icon
                     return (
-                      <div key={c.number} className='flex items-start gap-4 rounded-xl bg-white/[0.05] p-4 border border-white/5'>
+                      <div key={c.number} className='flex items-start gap-4 rounded-xl border border-white/5 bg-white/[0.05] p-4'>
                         <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5]'>
                           <Icon className='h-5 w-5' />
                         </div>
@@ -451,13 +501,13 @@ const InfoPage = () => {
                       </div>
                     )
                   })}
-                </div>
+                </StaggerReveal>
               </div>
             </ScrollReveal>
 
             {/* Right Column: Documentation Card */}
-            <ScrollReveal delay={200}>
-              <div className='rounded-3xl border border-white/10 bg-white/[0.07] p-7 sm:p-9 shadow-2xl backdrop-blur-md'>
+            <ScrollReveal y={26} delay={0.14}>
+              <div className='rounded-3xl border border-white/10 bg-white/[0.07] p-7 shadow-2xl backdrop-blur-md sm:p-9'>
                 <h3 className='font-cairo-bold text-xl font-bold text-white'>
                   Commercial Documentation
                 </h3>
@@ -465,7 +515,7 @@ const InfoPage = () => {
                   The following verifiable documentation dossiers are compiled for each export dispatch:
                 </p>
 
-                <div className='mt-6 flex flex-col gap-4'>
+                <StaggerReveal stagger={0.1} y={14} delay={0.1} className='mt-6 flex flex-col gap-4'>
                   <div className='border-b border-white/10 pb-4'>
                     <h4 className='font-cairo-bold text-sm font-semibold text-[#1FC7B5]'>
                       Standards &amp; Health Certificates
@@ -492,7 +542,7 @@ const InfoPage = () => {
                       Certificates of origin, commercial invoices, and packing manifests configured to destination regulations.
                     </p>
                   </div>
-                </div>
+                </StaggerReveal>
               </div>
             </ScrollReveal>
 
@@ -504,7 +554,7 @@ const InfoPage = () => {
       {/* 5. OUR JOURNEY & TIMELINE */}
       <section id='our-journey' className='bg-white px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
         <div className='mx-auto max-w-6xl'>
-          <ScrollReveal>
+          <ScrollReveal y={24}>
             <SectionHeading
               eyebrow='Our journey'
               title='Growing Through Experience'
@@ -518,14 +568,14 @@ const InfoPage = () => {
 
       {/* 6. BUSINESS INQUIRY CTA */}
       <section id='work-with-us' className='relative overflow-hidden bg-[#0D223F] px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
-        <div aria-hidden='true' className='pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#00BFA5]/15 blur-3xl' />
-        <div aria-hidden='true' className='pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#0E6B67]/30 blur-3xl' />
+        <div data-info-glow aria-hidden='true' className='pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#00BFA5]/15 blur-3xl' />
+        <div data-info-glow aria-hidden='true' className='pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#0E6B67]/30 blur-3xl' />
 
-        <ScrollReveal>
+        <ScrollReveal y={24}>
           <div className='relative mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between'>
             <div className='max-w-2xl'>
               <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#00BFA5]'>
-                Let's work together
+                Let&apos;s work together
               </span>
               <h2 className='mt-3 font-cairo-bold text-3xl font-bold leading-tight text-white sm:text-4xl'>
                 Looking for a Reliable Seafood Export Partner?

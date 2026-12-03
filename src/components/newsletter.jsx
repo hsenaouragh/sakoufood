@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Send, CheckCircle2, Building } from 'lucide-react'
-import ScrollReveal from './ui/ScrollReveal'
+import ScrollReveal from './animations/ScrollReveal'
+import StaggerReveal from './animations/StaggerReveal'
 import { MarineLineAccent } from './ui/OceanWave'
 
 const initialForm = {
@@ -52,7 +53,7 @@ const Contact = () => {
         
         {/* Left Column: Introduction & Direct Business Channels */}
         <div className='flex flex-col gap-8 lg:col-span-5'>
-          <ScrollReveal>
+          <ScrollReveal y={24}>
             <div className='flex flex-col gap-4'>
               <div className='inline-flex items-center gap-2 rounded-full border border-[#1FC7B5]/30 bg-white/5 px-4 py-1.5 w-fit'>
                 <span className='h-2 w-2 rounded-full bg-[#1FC7B5]' />
@@ -71,50 +72,50 @@ const Contact = () => {
                 Connect with our commercial export desk to verify volume pricing, container specifications, and seasonal harvest availability.
               </p>
             </div>
+          </ScrollReveal>
 
-            {/* Direct Contact Cards */}
-            <div className='mt-6 flex flex-col gap-3'>
-              <a
-                href='mailto:info@sakoufood.com'
-                className='group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-all duration-200 hover:border-[#1FC7B5] hover:bg-white/[0.08]'
-              >
-                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5] transition-transform duration-200 group-hover:scale-110'>
-                  <Mail className='h-5 w-5' />
-                </div>
-                <div>
-                  <p className='text-xs font-medium text-white/50'>Email Commercial Desk</p>
-                  <p className='font-semibold text-white group-hover:text-[#1FC7B5]'>
-                    info@sakoufood.com
-                  </p>
-                </div>
-              </a>
-
-              <div className='flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4'>
-                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5]'>
-                  <Phone className='h-5 w-5' />
-                </div>
-                <div>
-                  <p className='text-xs font-medium text-white/50'>Direct Phone</p>
-                  <p className='font-semibold text-white'>[ To confirm with sales desk ]</p>
-                </div>
+          {/* Direct Contact Cards */}
+          <StaggerReveal stagger={0.1} y={18} className='flex flex-col gap-3'>
+            <a
+              href='mailto:info@sakoufood.com'
+              className='group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-all duration-200 hover:border-[#1FC7B5] hover:bg-white/[0.08]'
+            >
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5] transition-transform duration-200 group-hover:scale-110'>
+                <Mail className='h-5 w-5' />
               </div>
+              <div>
+                <p className='text-xs font-medium text-white/50'>Email Commercial Desk</p>
+                <p className='font-semibold text-white group-hover:text-[#1FC7B5]'>
+                  info@sakoufood.com
+                </p>
+              </div>
+            </a>
 
-              <div className='flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4'>
-                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5]'>
-                  <MapPin className='h-5 w-5' />
-                </div>
-                <div>
-                  <p className='text-xs font-medium text-white/50'>Headquarters &amp; Processing</p>
-                  <p className='font-semibold text-white'>[ Registered facility address to confirm ]</p>
-                </div>
+            <div className='flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4'>
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5]'>
+                <Phone className='h-5 w-5' />
+              </div>
+              <div>
+                <p className='text-xs font-medium text-white/50'>Direct Phone</p>
+                <p className='font-semibold text-white'>[ To confirm with sales desk ]</p>
               </div>
             </div>
-          </ScrollReveal>
+
+            <div className='flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4'>
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#1FC7B5]'>
+                <MapPin className='h-5 w-5' />
+              </div>
+              <div>
+                <p className='text-xs font-medium text-white/50'>Headquarters &amp; Processing</p>
+                <p className='font-semibold text-white'>[ Registered facility address to confirm ]</p>
+              </div>
+            </div>
+          </StaggerReveal>
         </div>
 
         {/* Right Column: High-End B2B Inquiry Form */}
         <div className='lg:col-span-7'>
-          <ScrollReveal delay={200}>
+          <ScrollReveal delay={0.14} y={26}>
             <form
               onSubmit={handleSubmit}
               className='flex w-full flex-col gap-5 rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur-md sm:p-10'

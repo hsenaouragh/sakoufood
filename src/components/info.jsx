@@ -1,8 +1,13 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Star, Award, ShieldCheck, Truck, ArrowRight, CheckCircle2 } from 'lucide-react'
 import QualityHome from '../assets/quality-home.jpeg'
-import ScrollReveal from './ui/ScrollReveal'
+import ScrollReveal from './animations/ScrollReveal'
+import StaggerReveal from './animations/StaggerReveal'
+import ParallaxImage from './animations/ParallaxImage'
 import { MarineLineAccent } from './ui/OceanWave'
+import usePageAnimations from '../hooks/usePageAnimations'
+import { refreshScrollTrigger } from '../animations/gsapConfig'
 
 const PILLARS = [
   {
@@ -32,13 +37,42 @@ const PILLARS = [
 ]
 
 const Info = () => {
+  const infoRef = useRef(null)
+
+  usePageAnimations(
+    ({ gsap, mm, tokens }) => {
+      mm.add(tokens.breakpoints.motionAllowed, () => {
+        const paths = infoRef.current?.querySelectorAll('[data-marine-line] path')
+        paths?.forEach((path) => {
+          const len = path.getTotalLength?.()
+          if (!len) return
+          gsap.fromTo(
+            path,
+            { strokeDasharray: len, strokeDashoffset: len },
+            {
+              strokeDashoffset: 0,
+              duration: 0.9,
+              ease: tokens.ease.smooth,
+              scrollTrigger: {
+                trigger: path,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          )
+        })
+      })
+    },
+    { scope: infoRef }
+  )
+
   return (
-    <>
+    <div ref={infoRef}>
       {/* WHO WE ARE - PILLARS SECTION */}
       <section className="relative bg-[#E0F2EF] px-5 py-16 sm:px-10 lg:px-20 lg:py-24">
         <div className="mx-auto max-w-6xl">
           
-          <ScrollReveal>
+          <ScrollReveal y={24}>
             <div className="flex flex-col items-center text-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/40 bg-white px-5 py-1.5 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-[#00BFA5]" />
@@ -50,7 +84,7 @@ const Info = () => {
               <h2 className="mt-4 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl">
                 OUR CORE COMMITMENTS
               </h2>
-              <div className="mt-2 flex items-center justify-center">
+              <div data-marine-line className="mt-2 flex items-center justify-center">
                 <MarineLineAccent color="#00BFA5" />
               </div>
               <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#445869] sm:text-base">
@@ -60,35 +94,40 @@ const Info = () => {
           </ScrollReveal>
 
           {/* CARDS GRID */}
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((p, idx) => {
+          <StaggerReveal
+            stagger={0.11}
+            y={26}
+            className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {PILLARS.map((p) => {
               const Icon = p.icon
               return (
-                <ScrollReveal key={p.title} delay={idx * 100} yOffset={20}>
-                  <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/8 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-md">
-                    <div>
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </div>
-
-                      <h3 className="mt-5 font-cairo-bold text-base font-bold text-[#0D223F]">
-                        {p.title}
-                      </h3>
-
-                      <p className="mt-2 text-xs font-medium leading-relaxed text-[#445869]">
-                        {p.description}
-                      </p>
+                <div
+                  key={p.title}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/8 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
 
-                    <div className="mt-6 flex items-center text-xs font-bold text-[#0E6B67] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <span>Learn more</span>
-                      <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                    </div>
+                    <h3 className="mt-5 font-cairo-bold text-base font-bold text-[#0D223F]">
+                      {p.title}
+                    </h3>
+
+                    <p className="mt-2 text-xs font-medium leading-relaxed text-[#445869]">
+                      {p.description}
+                    </p>
                   </div>
-                </ScrollReveal>
+
+                  <div className="mt-6 flex items-center text-xs font-bold text-[#0E6B67] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span>Learn more</span>
+                    <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                  </div>
+                </div>
               )
             })}
-          </div>
+          </StaggerReveal>
 
         </div>
       </section>
@@ -100,7 +139,7 @@ const Info = () => {
             
             {/* Left: Authentic Company Imagery & Editorial Story */}
             <div className="lg:col-span-7">
-              <ScrollReveal>
+              <ScrollReveal y={24}>
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#0E6B67]/20 bg-[#E0F2EF] px-4 py-1">
                   <span className="font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0E6B67]">
                     Quality & Responsibility
@@ -114,17 +153,22 @@ const Info = () => {
                 <p className="mt-4 text-sm font-medium leading-relaxed text-[#445869] sm:text-base">
                   Review our quality control protocols, processing capabilities, and available documentation before finalizing your import specifications.
                 </p>
+              </ScrollReveal>
 
-                {/* Photo with Frame */}
+              {/* Editorial Photo with Clip Reveal & Subtle Parallax */}
+              <ScrollReveal clip clipDirection="up" y={18} delay={0.12}>
                 <div className="group relative mt-6 overflow-hidden rounded-2xl border border-[#0D223F]/10 shadow-lg">
-                  <img
-                    src={QualityHome}
-                    alt="Sakou Food tuna production and quality control"
-                    loading="lazy"
-                    className="h-[300px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[360px]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D223F]/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <ParallaxImage yPercent={7} scale={1.1} className="h-[300px] w-full sm:h-[360px]">
+                    <img
+                      src={QualityHome}
+                      alt="Sakou Food tuna production and quality control"
+                      loading="lazy"
+                      onLoad={refreshScrollTrigger}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </ParallaxImage>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D223F]/80 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute bottom-4 left-4 right-4 text-white">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#00BFA5]">
                       Authentic Production Facility
                     </p>
@@ -138,7 +182,7 @@ const Info = () => {
 
             {/* Right: Specifications & Certification Commitment */}
             <div className="lg:col-span-5">
-              <ScrollReveal delay={200}>
+              <ScrollReveal y={28} delay={0.16}>
                 <div className="flex flex-col gap-6 rounded-2xl border border-[#0D223F]/10 bg-[#F9FBFA] p-6 shadow-sm sm:p-8">
                   <div>
                     <h3 className="font-cairo-bold text-xl font-bold text-[#0D223F]">
@@ -149,8 +193,8 @@ const Info = () => {
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-start gap-3 rounded-xl bg-white p-3.5 border border-[#0D223F]/5">
+                  <StaggerReveal stagger={0.1} y={16} delay={0.1} className="flex flex-col gap-3">
+                    <div className="flex items-start gap-3 rounded-xl border border-[#0D223F]/5 bg-white p-3.5">
                       <CheckCircle2 className="h-5 w-5 shrink-0 text-[#00BFA5]" />
                       <div>
                         <h4 className="font-cairo-bold text-xs font-bold text-[#0D223F]">
@@ -162,7 +206,7 @@ const Info = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 rounded-xl bg-white p-3.5 border border-[#0D223F]/5">
+                    <div className="flex items-start gap-3 rounded-xl border border-[#0D223F]/5 bg-white p-3.5">
                       <CheckCircle2 className="h-5 w-5 shrink-0 text-[#00BFA5]" />
                       <div>
                         <h4 className="font-cairo-bold text-xs font-bold text-[#0D223F]">
@@ -174,7 +218,7 @@ const Info = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 rounded-xl bg-white p-3.5 border border-[#0D223F]/5">
+                    <div className="flex items-start gap-3 rounded-xl border border-[#0D223F]/5 bg-white p-3.5">
                       <CheckCircle2 className="h-5 w-5 shrink-0 text-[#00BFA5]" />
                       <div>
                         <h4 className="font-cairo-bold text-xs font-bold text-[#0D223F]">
@@ -185,7 +229,7 @@ const Info = () => {
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </StaggerReveal>
 
                   <Link
                     to="/WhoWeAre"
@@ -201,7 +245,7 @@ const Info = () => {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
 

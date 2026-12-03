@@ -13,22 +13,34 @@ import ProductsPage from './pages/productsPage';
 import InfoPage from './pages/infoPage';
 import GrowthPage from './pages/growthPage';
 import Footer from './components/footer';
+import { refreshScrollTrigger } from './animations/gsapConfig';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    let timerId = null;
+
     if (hash) {
       const id = hash.replace('#', '');
       const el = document.getElementById(id);
       if (el) {
-        setTimeout(() => {
+        timerId = window.setTimeout(() => {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          refreshScrollTrigger();
         }, 100);
-        return;
+        return () => window.clearTimeout(timerId);
       }
     }
+
     window.scrollTo({ top: 0, behavior: 'instant' });
+    timerId = window.setTimeout(() => {
+      refreshScrollTrigger();
+    }, 60);
+
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
   }, [pathname, hash]);
 
   return null;

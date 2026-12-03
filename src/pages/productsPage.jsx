@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ProductCatalogue from '../components/productsCatalogue'
 import ProductSpecs from '../components/productsSpecs'
 import ContactCTA from '../components/ui/contactCTA'
+import { refreshScrollTrigger } from '../animations/gsapConfig'
 
 const ProductsPage = () => {
   // The selected product is shared: the catalogue highlights its card,
@@ -9,6 +10,16 @@ const ProductsPage = () => {
   // panel moves the highlight in the catalogue.
   const [selectedId, setSelectedId] = useState(null)
   const specsRef = useRef(null)
+
+  // Refresh downstream ScrollTrigger positions after the specs panel expands or collapses
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => refreshScrollTrigger())
+    const timerId = window.setTimeout(() => refreshScrollTrigger(), 750)
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      window.clearTimeout(timerId)
+    }
+  }, [selectedId])
 
   const scrollTo = (el) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches

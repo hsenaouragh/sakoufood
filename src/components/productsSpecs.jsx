@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import PRODUCTS from '../data/products'
+import { gsap, useGSAP, prefersReducedMotion, ANIMATION_TOKENS } from '../animations/gsapConfig'
 
 const TBC = 'To be confirmed'
 
@@ -71,7 +72,7 @@ const Can = ({ label, className = '' }) => (
 )
 
 const ProductImage = ({ product }) => (
-  <div className="sk-float group mx-auto w-full max-w-[620px]">
+  <div data-specs-image className="group mx-auto w-full max-w-[620px]">
     <div className="transition-transform duration-700 ease-out group-hover:scale-[1.04]">
       {product.showcaseImage ? (
         <img
@@ -119,11 +120,52 @@ const ProductSpecs = ({
   const [tab, setTab] = useState('specs')
   const [dir, setDir] = useState(1) // slide direction of the tab panel
   const selfRef = useRef(null) // id we set ourselves (arrows), to tell it apart from a catalogue click
+  const showcaseRef = useRef(null)
 
   const found = controlled ? products.findIndex((p) => p.id === activeId) : innerIndex
   const index = found < 0 ? 0 : found
   const product = products[index]
   const total = products.length
+
+  // Subtle idle float on product visual when the specs panel is open
+  useGSAP(
+    () => {
+      if (!open || prefersReducedMotion()) return
+      const visual = showcaseRef.current?.querySelector('[data-specs-image]')
+      if (!visual) return
+
+      gsap.to(visual, {
+        y: -10,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+    },
+    { scope: showcaseRef, dependencies: [open] }
+  )
+
+  // Subtle entrance for specification tab & row items when switching tabs or products
+  useGSAP(
+    () => {
+      if (!open || prefersReducedMotion()) return
+      const panel = showcaseRef.current?.querySelector('#spec-panel')
+      if (!panel) return
+
+      gsap.fromTo(
+        panel,
+        { opacity: 0, x: dir * 14 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.35,
+          ease: ANIMATION_TOKENS.ease.smooth,
+          clearProps: 'transform,opacity',
+        }
+      )
+    },
+    { scope: showcaseRef, dependencies: [open, product?.id, tab] }
+  )
 
   // When a product is opened from outside (catalogue), start on "Specifications"
   useEffect(() => {
@@ -197,23 +239,16 @@ const ProductSpecs = ({
 
   return (
     <section
+      ref={showcaseRef}
       id="product-showcase"
       aria-hidden={!open}
-      {...(!open ? { inert: '' } : {})}
+      inert={!open}
       className={`grid transition-[grid-template-rows] duration-700 ease-out motion-reduce:transition-none ${
         open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
       }`}
     >
       <div className="min-h-0 overflow-hidden">
         <div className="relative overflow-hidden bg-[#E0F2EF] lg:min-h-screen">
-          {/* Local animations */}
-          <style>{`
-            @keyframes sk-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-            .sk-float { animation: sk-float 6s ease-in-out infinite; }
-            @keyframes sk-tab-in { from { opacity: 0; transform: translateX(var(--dx, 16px)); } to { opacity: 1; transform: none; } }
-            .sk-tab-in { animation: sk-tab-in 350ms ease-out both; }
-            @media (prefers-reduced-motion: reduce) { .sk-float, .sk-tab-in { animation: none; } }
-          `}</style>
 
           {/* Split background */}
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-white lg:block" />
@@ -396,8 +431,6 @@ const ProductSpecs = ({
                   id="spec-panel"
                   role="tabpanel"
                   aria-labelledby={`tab-${activeTab.id}`}
-                  className="sk-tab-in"
-                  style={{ '--dx': `${dir * 16}px` }}
                 >
                   <SpecList fields={activeTab.fields} data={product[activeTab.dataKey]} />
                 </div>

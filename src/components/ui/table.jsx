@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ScrollReveal from '../animations/ScrollReveal'
 
 /* ------------------------------------------------------------------ */
 /* DATA: edit here. Replace placeholders only with confirmed figures.  */
@@ -29,28 +30,6 @@ const Cell = ({ value, strong = false }) =>
     <span className={`text-[#0D223F] ${strong ? 'font-bold' : 'font-semibold'}`}>{value}</span>
   )
 
-// Fade/slide in when scrolled into view (disabled for reduced motion)
-const useInView = () => {
-  const ref = useRef(null)
-  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined')
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true)
-          io.disconnect()
-        }
-      },
-      { threshold: 0.15 }
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return [ref, shown]
-}
-
 /* One table at every screen size. The data area scrolls inside the table
    (vertically with a sticky header, horizontally on narrow screens) and
    rows are revealed progressively as you scroll (infinite scroll). */
@@ -63,7 +42,6 @@ const GrowthTable = ({
   maxHeight = 420, // px: height of the scrolling area
   className = '',
 }) => {
-  const [ref, shown] = useInView()
   const scrollRef = useRef(null)
   const sentinelRef = useRef(null)
   const [count, setCount] = useState(pageSize)
@@ -92,12 +70,7 @@ const GrowthTable = ({
   }, [count, hasMore, pageSize, rows.length])
 
   return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ease-out motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:transition-none ${
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-      } ${className}`}
-    >
+    <ScrollReveal y={22} className={className}>
       <div className='overflow-hidden rounded-2xl border border-[#0D223F]/10 bg-white shadow-sm'>
         {/* Scroll area: vertical + horizontal, header stays pinned */}
         <div
@@ -160,7 +133,7 @@ const GrowthTable = ({
       </div>
 
       {note && <p className='mt-6 text-xs font-semibold leading-relaxed text-[#0E6B67]'>{note}</p>}
-    </div>
+    </ScrollReveal>
   )
 }
 

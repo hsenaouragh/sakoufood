@@ -1,8 +1,11 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Globe2, Factory, ArrowRight } from 'lucide-react'
 import ActivityCarousel from './ui/ActivityCarousel'
-import ScrollReveal from './ui/ScrollReveal'
+import ScrollReveal from './animations/ScrollReveal'
+import StaggerReveal from './animations/StaggerReveal'
 import { MarineLineAccent, OceanWave } from './ui/OceanWave'
+import usePageAnimations from '../hooks/usePageAnimations'
 import Activity1 from '../assets/activity1.jpeg'
 import Activity2 from '../assets/activity2.jpeg'
 import Activity3 from '../assets/activity3.jpeg'
@@ -28,22 +31,69 @@ const stats = [
 const activities = [Activity1, Activity2, Activity3, Activity4]
 
 const Growth = () => {
+  const growthRef = useRef(null)
+
+  usePageAnimations(
+    ({ gsap, mm, tokens, scope }) => {
+      mm.add(
+        `${tokens.breakpoints.motionAllowed} and ${tokens.breakpoints.desktop}`,
+        () => {
+          gsap.fromTo(
+            '[data-growth-glow="top"]',
+            { yPercent: -10 },
+            {
+              yPercent: 12,
+              ease: tokens.ease.none,
+              scrollTrigger: {
+                trigger: scope.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.7,
+              },
+            }
+          )
+
+          gsap.fromTo(
+            '[data-growth-glow="bottom"]',
+            { yPercent: 10 },
+            {
+              yPercent: -12,
+              ease: tokens.ease.none,
+              scrollTrigger: {
+                trigger: scope.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.7,
+              },
+            }
+          )
+        }
+      )
+    },
+    { scope: growthRef }
+  )
+
   return (
-    <section className="relative overflow-hidden bg-[#0D3241] pt-16 pb-20 sm:pt-20 sm:pb-28">
+    <section
+      ref={growthRef}
+      className="relative overflow-hidden bg-[#0D3241] pt-16 pb-20 sm:pt-20 sm:pb-28"
+    >
       {/* Decorative ambient background glows */}
       <div
         aria-hidden="true"
+        data-growth-glow="top"
         className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#00BFA5]/10 blur-3xl"
       />
       <div
         aria-hidden="true"
+        data-growth-glow="bottom"
         className="pointer-events-none absolute -right-32 bottom-20 h-96 w-96 rounded-full bg-[#1FC7B5]/10 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-10 lg:px-20">
         
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal y={24}>
           <div className="flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#1FC7B5]" />
@@ -65,39 +115,44 @@ const Growth = () => {
         </ScrollReveal>
 
         {/* Stats Cards Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-4xl mx-auto">
+        <StaggerReveal
+          stagger={0.14}
+          y={24}
+          className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2"
+        >
           {stats.map((s, i) => {
             const Icon = s.icon
             return (
-              <ScrollReveal key={i} delay={i * 150} yOffset={20}>
-                <div className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.06] p-8 shadow-xl backdrop-blur-sm transition-all duration-300 hover:border-[#1FC7B5]/60 hover:bg-white/[0.09]">
-                  <div className="flex items-start justify-between">
-                    <p className="font-cairo-bold text-sm font-semibold uppercase tracking-wider text-white/80">
-                      {s.label}
-                    </p>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#1FC7B5] transition-transform duration-300 group-hover:scale-110">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                  </div>
-
-                  <div className="my-6">
-                    <span className="font-cairo-bold text-3xl font-bold tracking-tight text-[#1FC7B5] sm:text-4xl">
-                      {s.value}
-                    </span>
-                    <p className="mt-1 text-xs font-medium text-white/60">{s.unit}</p>
-                  </div>
-
-                  <p className="text-xs leading-relaxed text-white/70 border-t border-white/10 pt-4">
-                    {s.description}
+              <div
+                key={i}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.06] p-8 shadow-xl backdrop-blur-sm transition-all duration-300 hover:border-[#1FC7B5]/60 hover:bg-white/[0.09]"
+              >
+                <div className="flex items-start justify-between">
+                  <p className="font-cairo-bold text-sm font-semibold uppercase tracking-wider text-white/80">
+                    {s.label}
                   </p>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#1FC7B5] transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-5 w-5" />
+                  </div>
                 </div>
-              </ScrollReveal>
+
+                <div className="my-6">
+                  <span className="font-cairo-bold text-3xl font-bold tracking-tight text-[#1FC7B5] sm:text-4xl">
+                    {s.value}
+                  </span>
+                  <p className="mt-1 text-xs font-medium text-white/60">{s.unit}</p>
+                </div>
+
+                <p className="border-t border-white/10 pt-4 text-xs leading-relaxed text-white/70">
+                  {s.description}
+                </p>
+              </div>
             )
           })}
-        </div>
+        </StaggerReveal>
 
         {/* Action Link */}
-        <ScrollReveal delay={300} className="mt-10 flex justify-center">
+        <ScrollReveal delay={0.18} y={18} className="mt-10 flex justify-center">
           <Link
             to="/GrowthStatistics"
             className="group inline-flex items-center gap-2 rounded-full border border-[#1FC7B5] bg-transparent px-8 py-3.5 font-cairo-bold text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1FC7B5] hover:text-[#0D3241]"
@@ -109,17 +164,17 @@ const Growth = () => {
 
         {/* Operational Footage Carousel */}
         <div className="mt-16">
-          <ScrollReveal delay={200}>
-            <div className="text-center mb-6">
+          <ScrollReveal delay={0.12} y={24}>
+            <div className="mb-6 text-center">
               <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.16em] text-[#1FC7B5]">
                 Facility Operations
               </span>
-              <h3 className="font-cairo-bold text-lg font-bold text-white mt-1">
+              <h3 className="mt-1 font-cairo-bold text-lg font-bold text-white">
                 Authentic Production & Canning In Action
               </h3>
             </div>
             
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6 backdrop-blur-sm">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm sm:p-6">
               <ActivityCarousel
                 images={activities}
                 imageWidth="360px"

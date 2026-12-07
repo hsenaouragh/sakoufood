@@ -55,12 +55,6 @@ const Contact = () => {
         <div className='flex flex-col gap-8 lg:col-span-5'>
           <ScrollReveal y={24}>
             <div className='flex flex-col gap-4'>
-              <div className='inline-flex items-center gap-2 rounded-full border border-[#1FC7B5]/30 bg-white/5 px-4 py-1.5 w-fit'>
-                <span className='h-2 w-2 rounded-full bg-[#1FC7B5]' />
-                <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#1FC7B5]'>
-                  Commercial Inquiries
-                </span>
-              </div>
 
               <h2 className='font-cairo-bold text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl'>
                 Let’s discuss your product requirements.

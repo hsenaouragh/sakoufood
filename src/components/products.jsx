@@ -52,12 +52,6 @@ const Products = () => {
         {/* Section Header */}
         <ScrollReveal y={24}>
           <div className="flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/30 bg-[#E0F2EF] px-5 py-1.5 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#00BFA5]" />
-              <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]">
-                Our Products
-              </span>
-            </div>
 
             <h2 className="mt-4 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl">
               SELECTED SEAFOOD RANGE

@@ -142,19 +142,6 @@ const Hero = () => {
       {/* Content Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-4 text-center">
 
-        {/* Premium badge */}
-        <div
-          data-hero-badge
-          className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-[#0d2137]/85 px-6 py-2 text-white shadow-xl shadow-black/20 backdrop-blur-md"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00BFA5] opacity-75 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#00BFA5]" />
-          </span>
-          <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.16em] text-white/95">
-            Premium International Seafood
-          </span>
-        </div>
 
         {/* Main content card */}
         <div

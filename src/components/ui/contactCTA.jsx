@@ -7,7 +7,7 @@ import { MarineLineAccent } from './OceanWave'
      Leave empty until the PDF exists: the button is then shown as unavailable.
    - contactTo: your real contact route (e.g. '/Contact' or '/Home#contact'). */
 const ContactCTA = ({
-  eyebrow = 'For professional buyers',
+ 
   title = 'Let’s discuss your product requirements',
   text = 'Tell us the product, expected volume and delivery destination. Our commercial team can confirm availability, pricing schedules, and the appropriate product specifications.',
   catalogueUrl = '',
@@ -33,12 +33,6 @@ const ContactCTA = ({
 
       <div className='relative mx-auto max-w-6xl'>
         <ScrollReveal>
-          <div className='inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5'>
-            <span className='h-2 w-2 rounded-full bg-[#1FC7B5]' />
-            <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#1FC7B5]'>
-              {eyebrow}
-            </span>
-          </div>
 
           <h2 className='mt-4 font-cairo-bold text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl'>
             {title}

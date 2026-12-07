@@ -203,12 +203,6 @@ const InfoPage = () => {
             {/* Left: Text Content */}
             <div className='lg:col-span-7'>
               <ScrollReveal immediate y={22}>
-                <div className='inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/30 bg-[#E0F2EF] px-4 py-1.5'>
-                  <span className='h-2 w-2 rounded-full bg-[#00BFA5]' />
-                  <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]'>
-                    Sakou Food Corporate
-                  </span>
-                </div>
 
                 <h1 className='mt-4 font-cairo-bold text-4xl font-bold text-[#0D223F] sm:text-5xl lg:text-6xl'>
                   WHO WE ARE

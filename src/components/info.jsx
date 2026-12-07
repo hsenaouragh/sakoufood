@@ -74,12 +74,6 @@ const Info = () => {
           
           <ScrollReveal y={24}>
             <div className="flex flex-col items-center text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#00BFA5]/40 bg-white px-5 py-1.5 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[#00BFA5]" />
-                <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]">
-                  Who We Are
-                </span>
-              </div>
 
               <h2 className="mt-4 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl">
                 OUR CORE COMMITMENTS
@@ -140,11 +134,6 @@ const Info = () => {
             {/* Left: Authentic Company Imagery & Editorial Story */}
             <div className="lg:col-span-7">
               <ScrollReveal y={24}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#0E6B67]/20 bg-[#E0F2EF] px-4 py-1">
-                  <span className="font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0E6B67]">
-                    Quality & Responsibility
-                  </span>
-                </div>
 
                 <h2 className="mt-3 font-cairo-bold text-2xl font-bold leading-tight text-[#0D223F] sm:text-4xl">
                   Confidence starts with clear, verified information

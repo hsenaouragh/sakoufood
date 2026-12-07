@@ -143,12 +143,6 @@ const GrowthPage = () => {
       <section className='relative bg-white px-5 py-14 sm:px-10 lg:px-20 lg:py-20'>
         <div className='mx-auto max-w-6xl'>
           <ScrollReveal immediate y={22}>
-            <div className='inline-flex items-center gap-2 rounded-full border border-[#00bfa5]/30 bg-[#E0F2EF] px-4 py-1.5'>
-              <span className='h-2 w-2 rounded-full bg-[#00bfa5]' />
-              <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0D223F]'>
-                Growth Statistics &amp; Metrics
-              </span>
-            </div>
 
             <h1 className='mt-4 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl lg:text-5xl'>
               OUR DEVELOPMENT, IN PERSPECTIVE

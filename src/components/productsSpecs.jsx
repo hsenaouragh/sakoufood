@@ -71,28 +71,44 @@ const Can = ({ label, className = '' }) => (
   </svg>
 )
 
-const ProductImage = ({ product }) => (
-  <div data-specs-image className="group mx-auto w-full max-w-[620px]">
-    <div className="transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-      {product.showcaseImage ? (
+const ProductBackground = ({ product }) => {
+  const imageSrc = product.showcaseImage || product.image
+
+  return (
+    <div
+      data-specs-image
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0D223F]"
+    >
+      {imageSrc ? (
         <img
-          src={product.showcaseImage}
+          src={imageSrc}
           alt={product.name}
-          className="mx-auto max-h-full w-full object-contain drop-shadow-2xl"
+          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       ) : (
-        <div className="flex items-end justify-center">
-          <Can label={product.family} className="-mr-8 w-[27%] -rotate-6 opacity-90" />
-          <Can label={product.family} className="z-10 w-[42%] drop-shadow-2xl" />
-          <Can label={product.family} className="-ml-8 w-[27%] rotate-6 opacity-90" />
+        <div className="flex h-full w-full items-center justify-center bg-[#E0F2EF] p-8">
+          <div className="flex w-full max-w-[460px] items-end justify-center">
+            <Can label={product.family} className="-mr-8 w-[27%] -rotate-6 opacity-90" />
+            <Can label={product.family} className="z-10 w-[42%] drop-shadow-2xl" />
+            <Can label={product.family} className="-ml-8 w-[27%] rotate-6 opacity-90" />
+          </div>
         </div>
       )}
+
+      {/* Slight gradient overlay to keep text and controls legible over the image */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#0D223F]/85 via-[#0D223F]/45 to-[#0D223F]/20"
+      />
     </div>
-  </div>
-)
+  )
+}
 
 const arrowBtn =
   'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#0D223F]/20 text-[#0D223F] transition hover:border-[#00BFA5] hover:bg-white hover:text-[#0E6B67]'
+
+const arrowBtnLight =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-sm transition hover:border-[#00BFA5] hover:bg-white hover:text-[#0D223F]'
 
 /* --------------------------------------------------
    MAIN COMPONENT
@@ -127,22 +143,26 @@ const ProductSpecs = ({
   const product = products[index]
   const total = products.length
 
-  // Subtle idle float on product visual when the specs panel is open
+  // Subtle zoom breathing on the full-bleed product background when open
   useGSAP(
     () => {
       if (!open || prefersReducedMotion()) return
-      const visual = showcaseRef.current?.querySelector('[data-specs-image]')
+      const visual = showcaseRef.current?.querySelector('[data-specs-image] img')
       if (!visual) return
 
-      gsap.to(visual, {
-        y: -10,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
+      gsap.fromTo(
+        visual,
+        { scale: 1.01 },
+        {
+          scale: 1.05,
+          duration: 6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        }
+      )
     },
-    { scope: showcaseRef, dependencies: [open] }
+    { scope: showcaseRef, dependencies: [open, product?.id] }
   )
 
   // Subtle entrance for specification tab & row items when switching tabs or products
@@ -248,64 +268,50 @@ const ProductSpecs = ({
       }`}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className="relative overflow-hidden bg-[#E0F2EF] lg:min-h-screen">
-
-          {/* Split background */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-white lg:block" />
-
-          {/* Soft background texture */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-40"
-            style={{
-              backgroundImage: 'radial-gradient(rgba(13,34,63,0.07) 1px, transparent 1px)',
-              backgroundSize: '14px 14px',
-            }}
-          />
-
+        <div className="relative overflow-hidden bg-white lg:min-h-[calc(100vh-80px)]">
           {/* Close */}
           {onClose && (
             <button
               type="button"
               aria-label="Close specifications"
               onClick={onClose}
-              className="absolute right-4 top-4 z-30 grid h-10 w-10 place-items-center rounded-full border border-[#0D223F]/15 bg-white text-xl leading-none text-[#0D223F] shadow-sm transition hover:border-[#0D223F] hover:bg-[#0D223F] hover:text-white"
+              className="absolute right-4 top-4 z-30 grid h-10 w-10 place-items-center rounded-full border border-[#0D223F]/15 bg-white/95 text-xl leading-none text-[#0D223F] shadow-sm backdrop-blur-sm transition hover:border-[#0D223F] hover:bg-[#0D223F] hover:text-white"
             >
               ×
             </button>
           )}
 
           <div
-            className={`relative mx-auto flex max-w-[1440px] flex-col px-5 py-10 transition-opacity duration-300 sm:px-10 lg:min-h-screen lg:px-14 ${
+            className={`grid w-full transition-opacity duration-300 lg:min-h-[calc(100vh-80px)] lg:grid-cols-2 ${
               fading ? 'opacity-0' : 'opacity-100'
             }`}
           >
-            {/* Product number */}
-            <span className="pointer-events-none absolute left-5 top-[28%] select-none text-7xl font-black text-[#0D223F]/[0.06] sm:left-10 lg:text-9xl">
-              {String(index + 1).padStart(2, '0')}
-            </span>
+            {/* LEFT: Full-bleed product image with overlay and identity text */}
+            <div className="group relative flex min-h-[480px] flex-col justify-end overflow-hidden sm:min-h-[540px] lg:min-h-full">
+              <ProductBackground product={product} />
 
-            {/* Product image */}
-            <div className="relative z-10 flex items-center justify-center pb-8 pt-4 lg:h-[42vh] lg:pb-0">
-              <ProductImage product={product} />
-            </div>
+              {/* Product number watermark */}
+              <span className="pointer-events-none relative z-10 mb-auto select-none px-6 pt-8 text-7xl font-black leading-none text-white/[0.14] sm:px-10 sm:pt-10 lg:px-14 lg:pt-12 lg:text-9xl">
+                {String(index + 1).padStart(2, '0')}
+              </span>
 
-            {/* Bottom content */}
-            <div className="grid flex-1 gap-10 lg:min-h-0 lg:grid-cols-2 lg:gap-14">
-              {/* LEFT: Product identity */}
-              <div className="flex flex-col justify-end py-4">
-                <div className="mb-4 flex w-fit items-center justify-center rounded-full bg-white px-5 py-2 shadow-sm">
-                  <span className="font-cairo-bold text-[11px] font-bold tracking-wider text-[#0E6B67]">
+              {/* Foreground content */}
+              <div className="relative z-10 px-6 pb-8 pt-16 sm:px-10 sm:pb-10 lg:px-14 lg:pb-12">
+                <div className="mb-4 flex w-fit items-center justify-center rounded-full border border-white/25 bg-white/15 px-5 py-2 shadow-sm backdrop-blur-md">
+                  <span className="font-cairo-bold text-[11px] font-bold tracking-wider text-white">
                     PRODUCT {String(index + 1).padStart(2, '0')} / CANNED SEAFOOD
                   </span>
                 </div>
 
-                <p className="font-cairo-bold text-3xl font-bold text-[#0E6B67] sm:text-4xl">{product.family}</p>
+                <p className="font-cairo-bold text-3xl font-bold text-[#5FE3CF] sm:text-4xl">
+                  {product.family}
+                </p>
 
-                <h2 className="mt-1 font-cairo-bold text-5xl font-black leading-[1.05] text-[#0D223F] sm:text-6xl lg:text-7xl">
+                <h2 className="mt-1 font-cairo-bold text-5xl font-black leading-[1.05] text-white sm:text-6xl lg:text-7xl">
                   {product.name}
                 </h2>
 
-                <p className="mt-5 max-w-md text-sm font-medium leading-relaxed text-[#445869]">
+                <p className="mt-5 max-w-md text-sm font-medium leading-relaxed text-white/85">
                   {product.description}
                 </p>
 
@@ -314,7 +320,7 @@ const ProductSpecs = ({
                   <button
                     type="button"
                     onClick={handleRequest}
-                    className="rounded-full bg-[#0E6B67] px-7 py-3.5 font-cairo-bold text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#0D223F] hover:shadow-lg active:scale-95"
+                    className="rounded-full bg-[#00BFA5] px-7 py-3.5 font-cairo-bold text-xs font-bold uppercase tracking-wider text-[#0D223F] shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg active:scale-95"
                   >
                     Request information
                   </button>
@@ -325,7 +331,7 @@ const ProductSpecs = ({
                         type="button"
                         aria-label="Previous product"
                         onClick={() => jumpTo((index - 1 + total) % total)}
-                        className={arrowBtn}
+                        className={arrowBtnLight}
                       >
                         ‹
                       </button>
@@ -338,7 +344,7 @@ const ProductSpecs = ({
                           aria-current={i === index}
                           onClick={() => jumpTo(i)}
                           className={`h-2 rounded-full transition-all ${
-                            i === index ? 'w-7 bg-[#00BFA5]' : 'w-2 bg-[#0D223F]/20 hover:bg-[#0D223F]/50'
+                            i === index ? 'w-7 bg-[#00BFA5]' : 'w-2 bg-white/40 hover:bg-white/80'
                           }`}
                         />
                       ))}
@@ -347,7 +353,7 @@ const ProductSpecs = ({
                         type="button"
                         aria-label="Next product"
                         onClick={() => jumpTo((index + 1) % total)}
-                        className={arrowBtn}
+                        className={arrowBtnLight}
                       >
                         ›
                       </button>
@@ -355,16 +361,28 @@ const ProductSpecs = ({
                   )}
                 </div>
 
-                {!product.showcaseImage && (
-                  <p className="mt-4 text-[11px] font-medium text-[#445869]/70">
+                {!(product.showcaseImage || product.image) && (
+                  <p className="mt-4 text-[11px] font-medium text-white/75">
                     Placeholder illustration · replace with the final product photograph.
                   </p>
                 )}
               </div>
+            </div>
 
-              {/* RIGHT: tabbed specifications / packaging */}
-              <div className="flex min-h-0 flex-col gap-5 lg:overflow-y-auto lg:py-5 lg:pr-3 [scrollbar-color:#00BFA5_transparent] [scrollbar-width:thin]">
-                <div className="mb-1">
+            {/* RIGHT: tabbed specifications / packaging */}
+            <div className="relative flex min-h-0 flex-col gap-5 bg-white px-6 py-8 sm:px-10 lg:overflow-y-auto lg:px-14 lg:py-10 [scrollbar-color:#00BFA5_transparent] [scrollbar-width:thin]">
+              {/* Soft background texture */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-35"
+                style={{
+                  backgroundImage: 'radial-gradient(rgba(13,34,63,0.07) 1px, transparent 1px)',
+                  backgroundSize: '14px 14px',
+                }}
+              />
+
+              <div className="relative z-10 flex min-h-0 flex-col gap-5">
+                <div className="mb-1 pr-10">
                   <span className="font-cairo-bold text-[11px] font-bold uppercase tracking-[0.18em] text-[#0E6B67]">
                     Product details
                   </span>

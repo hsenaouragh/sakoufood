@@ -95,13 +95,6 @@ const Growth = () => {
         {/* Section Header */}
         <ScrollReveal y={24}>
           <div className="flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-1.5 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-[#1FC7B5]" />
-              <span className="font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#1FC7B5]">
-                Growth At A Glance
-              </span>
-            </div>
-
             <h2 className="mt-4 font-cairo-bold text-3xl font-bold text-white sm:text-4xl">
               MEASURING EXPANSION & CAPACITY
             </h2>

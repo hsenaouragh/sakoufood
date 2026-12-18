@@ -33,7 +33,7 @@ const Hero = () => {
   usePageAnimations(
     ({ gsap, mm, tokens, scope }) => {
       /* ============================================================
-         CINEMATIC INTRO (one coordinated timeline, ~6 s)
+         CINEMATIC INTRO (one coordinated timeline, ~4.3 s)
          ocean -> helm -> logo -> waves -> settle -> text -> CTA
          Everything is hidden/moved ONLY by GSAP, so if GSAP never runs
          the hero is simply shown in its final state.
@@ -106,51 +106,51 @@ const Hero = () => {
           tl
             /* PHASE 1: the ocean (video is never touched, only its framing) */
             .addLabel("ocean", 0)
-            .to(video, { scale: 1, duration: 6.4, ease: "power2.out" }, "ocean")
-            .to(veil, { opacity: 0, duration: 4.2, ease: "power2.inOut" }, "ocean+=0.3")
+            .to(video, { scale: 1, duration: 4.4, ease: "power2.out" }, "ocean")
+            .to(veil, { opacity: 0, duration: 2.8, ease: "power2.inOut" }, "ocean+=0.2")
 
-            /* PHASE 2: the helm emerges and turns, easing to a rest */
-            .addLabel("helm", 0.5)
-            .to(glow, { opacity: 1, scale: 1, duration: 2.4, ease: "power2.out" }, "helm")
-            .to(helm, { opacity: 1, scale: 1, rotation: 0, duration: 2.4, ease: "power3.out" }, "helm")
+            /* PHASE 2: the helm emerges and turns, decelerating to a rest */
+            .addLabel("helm", 0.35)
+            .to(glow, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, "helm")
+            .to(helm, { opacity: 1, scale: 1, rotation: 0, duration: 1.6, ease: "power3.out" }, "helm")
 
             /* PHASE 3: the logo reveals upright in the centre */
-            .addLabel("logo", 1.7)
-            .to(logo, { opacity: 1, scale: 1, duration: 1.2, ease: "expo.out" }, "logo")
+            .addLabel("logo", 1.15)
+            .to(logo, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, "logo")
 
             /* PHASE 4: turquoise waves sweep in across the lower scene */
-            .addLabel("waves", 2.3)
-            .to(layers, { yPercent: 0, duration: 1.8, stagger: 0.18, ease: "power3.out" }, "waves")
+            .addLabel("waves", 1.55)
+            .to(layers, { yPercent: 0, duration: 1.2, stagger: 0.12, ease: "power3.out" }, "waves")
 
             /* PHASE 7 (starts early so the text never collides with the helm):
                the emblem settles into its final spot and the frame opens up */
-            .addLabel("settle", 3.0)
+            .addLabel("settle", 2.0)
             .to(
               emblem,
-              { x: 0, y: 0, scale: 1, duration: 1.5, ease: "power2.inOut", clearProps: "transform" },
+              { x: 0, y: 0, scale: 1, duration: 1.05, ease: "power2.inOut", clearProps: "transform" },
               "settle"
             )
-            .to(vignette, { opacity: 0.45, duration: 1.8, ease: "power2.inOut" }, "settle")
+            .to(vignette, { opacity: 0.45, duration: 1.2, ease: "power2.inOut" }, "settle")
 
             /* PHASE 5: text */
-            .addLabel("text", 4.0)
-            .to(label, { opacity: 1, y: 0, duration: 0.7, clearProps: "transform,opacity" }, "text")
+            .addLabel("text", 2.65)
+            .to(label, { opacity: 1, y: 0, duration: 0.5, clearProps: "transform,opacity" }, "text")
             .to(
               words,
-              { yPercent: 0, duration: 1, stagger: 0.09, ease: "expo.out", clearProps: "transform" },
-              "text+=0.2"
+              { yPercent: 0, duration: 0.75, stagger: 0.065, ease: "power4.out", clearProps: "transform" },
+              "text+=0.12"
             )
-            .to(sub, { opacity: 1, y: 0, duration: 0.8, clearProps: "transform,opacity" }, "text+=0.9")
-            .to(desc, { opacity: 1, y: 0, duration: 0.8, clearProps: "transform,opacity" }, "text+=1.15")
+            .to(sub, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, "text+=0.6")
+            .to(desc, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, "text+=0.8")
 
             /* PHASE 6: CTAs (existing buttons, untouched) */
-            .addLabel("cta", 5.4)
+            .addLabel("cta", 3.45)
             .to(
               ctas,
-              { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, clearProps: "transform,opacity" },
+              { opacity: 1, y: 0, duration: 0.55, stagger: 0.09, clearProps: "transform,opacity" },
               "cta"
             )
-            .to(scroll, { opacity: 1, duration: 0.6, clearProps: "opacity" }, "cta+=0.5");
+            .to(scroll, { opacity: 1, duration: 0.45, clearProps: "opacity" }, "cta+=0.35");
 
           /* Endless, seamless wave drift (each layer slides exactly one wave period) */
           tracks.forEach((track) => {

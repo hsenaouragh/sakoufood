@@ -1,7 +1,10 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Award, ShieldCheck, FileCheck, Target, Compass, HeartHandshake } from 'lucide-react'
+import { ArrowRight, Award, ShieldCheck, FileCheck, Target, Eye } from 'lucide-react'
 import SakouBg from '../assets/sakou-bg.png'
+import Activity1 from '../assets/activity1.jpeg'
+import Activity2 from '../assets/activity2.jpeg'
+import Activity4 from '../assets/activity4.jpeg'
 import Timeline from '../components/ui/TimeLine'
 import ScrollReveal from '../components/animations/ScrollReveal'
 import StaggerReveal from '../components/animations/StaggerReveal'
@@ -33,6 +36,39 @@ const CATEGORIES = [
     description: 'Discover our wild-caught sardine line in vegetable oil and tomato sauces.',
     image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
     alt: 'Packaged sardine product range',
+  },
+]
+
+const PILLARS = [
+  {
+    id: 'mission',
+    title: 'MISSION',
+    footerLabel: 'OUR FOUNDATION',
+    text: 'Provide canned tuna and sardine products that consistently meet professional buyers’ requirements, with an uncompromising focus on food safety and quality.',
+    image: Activity1,
+    alt: 'Workers overseeing canned seafood along a stainless steel production line',
+    icon: Target,
+    offsetClass: '',
+  },
+  {
+    id: 'vision',
+    title: 'VISION',
+    footerLabel: 'OUR DIRECTION',
+    text: 'Build lasting, mutually beneficial alliances with international retail chains and seafood distributors through dependable supply and modernization.',
+    image: Activity4,
+    alt: 'Modern automated canning machinery operated under controlled hygiene protocols',
+    icon: Eye,
+    offsetClass: 'md:mt-8',
+  },
+  {
+    id: 'values',
+    title: 'VALUES',
+    footerLabel: 'OUR PRINCIPLES',
+    text: 'Quality, transparency, and operational responsibility guide every stage of our work—from vessel offloading and sealing to partner relations.',
+    image: Activity2,
+    alt: 'Quality assurance specialists inspecting sealed cans and documentation together',
+    icon: ShieldCheck,
+    offsetClass: 'md:mt-3',
   },
 ]
 
@@ -267,75 +303,137 @@ const InfoPage = () => {
       </section>
 
       {/* 2. MISSION, VISION AND VALUES */}
-      <section id='mission-values' className='relative bg-[#E0F2EF] px-5 py-16 sm:px-10 lg:px-20 lg:py-24'>
-        <div className='mx-auto max-w-6xl'>
-          
+      <section
+        id='mission-values'
+        className='relative overflow-hidden bg-[#E0F2EF] px-5 pb-20 pt-16 sm:px-10 lg:px-20 lg:pb-28 lg:pt-24'
+      >
+        <div className='relative z-10 mx-auto max-w-6xl'>
           <ScrollReveal y={24}>
             <div className='mx-auto max-w-2xl text-center'>
-              <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.18em] text-[#0E6B67]'>
-                Strategic Foundation
-              </span>
-              <h2 className='mt-2 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl'>
+              <div className='flex items-center justify-center gap-4'>
+                <span className='h-px w-10 bg-[#0E6B67]/50 sm:w-14' aria-hidden='true' />
+                <span className='font-cairo-bold text-xs font-bold uppercase tracking-[0.2em] text-[#0E6B67]'>
+                  Strategic Foundation
+                </span>
+                <span className='h-px w-10 bg-[#0E6B67]/50 sm:w-14' aria-hidden='true' />
+              </div>
+
+              <h2 className='mt-3 font-cairo-bold text-3xl font-bold text-[#0D223F] sm:text-4xl lg:text-[42px]'>
                 MISSION, VISION AND VALUES
               </h2>
-              <div data-marine-line className='mt-2 flex justify-center'>
-                <MarineLineAccent color='#00BFA5' />
-              </div>
-              <p className='mt-3 text-sm font-medium text-[#445869]'>
+
+              <p className='mt-3 text-sm font-medium text-[#445869] sm:text-base'>
                 The guiding principles that steer our day-to-day operations and partnerships.
               </p>
+
+              <div data-marine-line className='mt-3 flex justify-center'>
+                <MarineLineAccent color='#00BFA5' />
+              </div>
             </div>
           </ScrollReveal>
 
-          <StaggerReveal stagger={0.12} y={26} className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3'>
-            
-            {/* Mission */}
-            <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
-              <div>
-                <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
-                  <Target className='h-6 w-6' />
-                </div>
-                <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
-                  MISSION
-                </h3>
-                <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
-                  Provide canned tuna and sardine products that consistently meet professional buyers’ requirements, with an uncompromising focus on food safety, organoleptic quality, and transparent documentation.
-                </p>
-              </div>
-            </div>
+          {/* Connected 3-card flow */}
+          <div className='relative mt-12 md:mt-14'>
+            {/* Smooth connecting teal wave line behind cards (desktop/tablet) */}
+            <svg
+              aria-hidden='true'
+              viewBox='0 0 1200 180'
+              fill='none'
+              preserveAspectRatio='none'
+              className='pointer-events-none absolute inset-x-0 top-1/2 hidden h-40 w-full -translate-y-1/2 md:block'
+            >
+              <path
+                d='M40 96 C 220 12, 340 20, 480 68 C 630 120, 770 132, 920 82 C 1020 48, 1100 58, 1160 88'
+                stroke='#00BFA5'
+                strokeWidth='2.5'
+                strokeLinecap='round'
+                opacity='0.75'
+              />
+            </svg>
 
-            {/* Vision */}
-            <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
-              <div>
-                <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
-                  <Compass className='h-6 w-6' />
-                </div>
-                <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
-                  VISION
-                </h3>
-                <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
-                  Build lasting, mutually beneficial alliances with international retail chains and seafood distributors through dependable supply cadence, adaptive packaging, and continuous process modernization.
-                </p>
-              </div>
-            </div>
+            <StaggerReveal
+              stagger={0.12}
+              y={24}
+              className='relative z-10 grid grid-cols-1 items-start gap-7 md:grid-cols-3 md:gap-8 lg:gap-10'
+            >
+              {PILLARS.map((pillar) => {
+                const Icon = pillar.icon
+                return (
+                  <article
+                    key={pillar.id}
+                    className={`group flex flex-col overflow-hidden rounded-[22px] border border-[#0D223F]/8 bg-white shadow-[0_12px_32px_-16px_rgba(13,34,63,0.22)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(13,34,63,0.28)] ${pillar.offsetClass}`}
+                  >
+                    {/* Top photo with curved white cutout */}
+                    <div className='relative aspect-[16/10] w-full overflow-hidden bg-[#0D223F]'>
+                      <img
+                        src={pillar.image}
+                        alt={pillar.alt}
+                        loading='lazy'
+                        decoding='async'
+                        onLoad={refreshScrollTrigger}
+                        className='h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+                      />
+                      <svg
+                        aria-hidden='true'
+                        viewBox='0 0 400 56'
+                        preserveAspectRatio='none'
+                        className='pointer-events-none absolute -bottom-px left-0 h-11 w-full text-white'
+                      >
+                        <path
+                          d='M0 14 C 110 2, 240 44, 400 54 L400 56 L0 56 Z'
+                          fill='currentColor'
+                        />
+                      </svg>
+                    </div>
 
-            {/* Values */}
-            <div className='group flex h-full flex-col justify-between rounded-2xl border border-[#0D223F]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA5] hover:shadow-lg'>
-              <div>
-                <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0F2EF] text-[#00BFA5] transition-transform duration-300 group-hover:scale-110'>
-                  <HeartHandshake className='h-6 w-6' />
-                </div>
-                <h3 className='mt-5 font-cairo-bold text-xl font-bold text-[#0D223F]'>
-                  VALUES
-                </h3>
-                <p className='mt-3 text-sm font-medium leading-relaxed text-[#445869]'>
-                  Quality, transparency, and operational responsibility guide every stage of our work—from vessel offloading and hermetic sealing to commercial delivery and partner relations.
-                </p>
-              </div>
-            </div>
+                    {/* Content */}
+                    <div className='relative flex flex-1 flex-col px-6 pb-7 pt-2 sm:px-7'>
+                      {/* Circular icon badge overlapping the wave */}
+                      <div className='-mt-12 mb-4 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-[#E0F2EF] text-[#0E6B67] shadow-sm transition-transform duration-300 group-hover:scale-105'>
+                        <Icon className='h-6 w-6 stroke-[2]' aria-hidden='true' />
+                      </div>
 
-          </StaggerReveal>
+                      <h3 className='font-cairo-bold text-xl font-bold tracking-wide text-[#0D223F]'>
+                        {pillar.title}
+                      </h3>
+
+                      <p className='mt-2.5 text-sm font-medium leading-relaxed text-[#445869]'>
+                        {pillar.text}
+                      </p>
+
+                      <div className='mt-5 flex items-center gap-2.5 pt-1'>
+                        <span className='h-0.5 w-6 bg-[#00BFA5]' aria-hidden='true' />
+                        <span className='font-cairo-bold text-[11px] font-bold uppercase tracking-[0.16em] text-[#0E6B67]'>
+                          {pillar.footerLabel}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </StaggerReveal>
+          </div>
         </div>
+
+        {/* Subtle layered ocean waves at bottom */}
+        <svg
+          aria-hidden='true'
+          viewBox='0 0 1440 120'
+          fill='none'
+          preserveAspectRatio='none'
+          className='pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full sm:h-24'
+        >
+          <path
+            d='M0 64 C 240 18, 480 108, 720 68 C 960 28, 1200 94, 1440 52 L1440 120 L0 120 Z'
+            fill='#00BFA5'
+            opacity='0.14'
+          />
+          <path
+            d='M0 84 C 280 116, 560 44, 860 78 C 1100 104, 1280 68, 1440 82 L1440 120 L0 120 Z'
+            fill='#00BFA5'
+            opacity='0.18'
+          />
+        </svg>
       </section>
 
       {/* 3. EXPERTISE & CAPABILITIES */}
